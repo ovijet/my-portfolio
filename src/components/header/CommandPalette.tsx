@@ -7,7 +7,6 @@ import {
   type SiteContent,
 } from "@/config/site";
 import { CloseIcon, SearchIcon } from "@/components/icons/Icons";
-
 import type { Theme } from "./ThemeToggle";
 
 interface CommandItem {
@@ -80,7 +79,9 @@ export function CommandPalette({
               ? "Switch to Dark Mode"
               : "ডার্ক মোড চালু করুন",
         subtitle:
-          theme === "dark" ? "Porcelain Light + Teal" : "Midnight Obsidian + Teal",
+          theme === "dark"
+            ? "Porcelain Light + Teal"
+            : "Midnight Obsidian + Teal",
         shortcut: "T",
         action: () => {
           onToggleTheme();
@@ -168,7 +169,6 @@ export function CommandPalette({
 
   return (
     <div
-      className="vcp-backdrop"
       role="dialog"
       aria-modal="true"
       aria-label={content.searchLabel}
@@ -176,10 +176,11 @@ export function CommandPalette({
         if (e.target === e.currentTarget) onClose();
       }}
       onKeyDown={handleKeyDown}
+      className="fixed inset-0 z-[200] flex items-start justify-center px-4 pt-[min(12vh,96px)] pb-6 bg-slate-900/45 dark:bg-[#050912]/75 backdrop-blur-sm animate-[modal-fade_0.14s_ease_both]"
     >
-      <div className="vcp-dialog">
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border)]">
-          <SearchIcon className="w-[18px] h-[18px] text-[var(--text-muted)] shrink-0" />
+      <div className="w-full max-w-[560px] rounded-2xl overflow-hidden border bg-white text-slate-900 border-slate-900/12 shadow-[0_24px_64px_rgba(15,23,42,0.22)] dark:bg-[#0f1729] dark:text-slate-100 dark:border-teal-300/20 dark:shadow-[0_24px_64px_rgba(2,6,23,0.65)] animate-[modal-pop_0.18s_ease-out_both]">
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-900/10 dark:border-slate-200/10">
+          <SearchIcon className="w-[18px] h-[18px] text-slate-500 dark:text-slate-400 shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -189,13 +190,13 @@ export function CommandPalette({
               setActiveIndex(0);
             }}
             placeholder={content.searchPlaceholder}
-            className="flex-1 min-w-0 bg-transparent border-0 text-[15px] text-[var(--text)] placeholder:text-[var(--text-muted)] outline-none"
+            className="flex-1 min-w-0 bg-transparent border-0 text-[15px] text-slate-900 placeholder:text-slate-400 dark:text-slate-100 dark:placeholder:text-slate-500 outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="w-[30px] h-[30px] rounded-lg inline-flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--surface)] hover:text-[var(--text)] transition-colors cursor-pointer"
+            className="w-[30px] h-[30px] rounded-lg inline-flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-[#131c2e] dark:hover:text-white transition-colors cursor-pointer"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
@@ -203,7 +204,7 @@ export function CommandPalette({
 
         <div className="max-h-[min(60vh,420px)] overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <p className="py-7 px-4 text-center text-sm text-[var(--text-muted)]">
+            <p className="py-7 px-4 text-center text-sm text-slate-500 dark:text-slate-400">
               {content.emptySearch}
             </p>
           ) : (
@@ -215,7 +216,7 @@ export function CommandPalette({
               return (
                 <div key={item.id}>
                   {showGroup && (
-                    <div className="px-2.5 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                    <div className="px-2.5 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">
                       {item.group}
                     </div>
                   )}
@@ -225,24 +226,24 @@ export function CommandPalette({
                     onClick={item.action}
                     className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-[10px] text-left transition-colors cursor-pointer ${
                       isActive
-                        ? "bg-[var(--surface-2)] text-[var(--text)]"
-                        : "bg-transparent text-[var(--text-secondary)]"
+                        ? "bg-slate-100 text-slate-950 dark:bg-[#1b263d] dark:text-white"
+                        : "bg-transparent text-slate-700 dark:text-slate-300"
                     }`}
                   >
                     <div className="min-w-0 flex flex-col">
                       <span
                         className={`text-sm font-medium truncate ${
-                          isActive ? "text-[var(--accent-light)]" : ""
+                          isActive ? "text-teal-700 dark:text-[#5eead4]" : ""
                         }`}
                       >
                         {item.title}
                       </span>
-                      <span className="text-xs text-[var(--text-muted)] truncate">
+                      <span className="text-xs text-slate-500 dark:text-slate-400 truncate">
                         {item.subtitle}
                       </span>
                     </div>
                     {item.shortcut && (
-                      <kbd className="px-1.5 py-0.5 text-[11px] font-semibold rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)]">
+                      <kbd className="px-1.5 py-0.5 text-[11px] font-semibold rounded-md border border-slate-900/12 bg-white text-slate-600 dark:border-slate-200/12 dark:bg-[#131c2e] dark:text-slate-300">
                         {item.shortcut}
                       </kbd>
                     )}
@@ -253,7 +254,7 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-[var(--border)] text-xs text-[var(--text-muted)]">
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-slate-900/10 dark:border-slate-200/10 text-xs text-slate-500 dark:text-slate-400">
           <div className="flex items-center gap-3">
             <span>↑↓ Navigate</span>
             <span>↵ Select</span>

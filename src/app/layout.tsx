@@ -49,7 +49,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${bricolage.variable} ${instrument.variable} ${greatVibes.variable} h-full antialiased`}
     >
-      <body className="is-winter min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col font-sans tracking-[-0.005em] leading-[1.65] bg-[#f6f9fc] text-slate-900 dark:bg-[#0b111e] dark:text-[#f1f5f9] selection:bg-teal-600 selection:text-white dark:selection:bg-[#2dd4bf] dark:selection:text-[#042f2e] caret-teal-600 dark:caret-[#2dd4bf] transition-colors duration-300">
+        {children}
+      </body>
     </html>
   );
 }

@@ -189,5 +189,22 @@ export function SnowfallBackground() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="seasonal-snow" aria-hidden="true" />;
+  return (
+    <>
+      {/* Ambient aurora / frost radial backdrops */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_70%_50%_at_15%_0%,rgba(13,148,136,0.08),transparent_65%),radial-gradient(ellipse_60%_45%_at_88%_12%,rgba(2,132,199,0.07),transparent_65%)] dark:bg-[radial-gradient(ellipse_70%_50%_at_15%_0%,rgba(45,212,191,0.07),transparent_65%),radial-gradient(ellipse_60%_45%_at_88%_12%,rgba(56,189,248,0.065),transparent_65%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-[200px] z-0 bg-[radial-gradient(ellipse_80%_100%_at_50%_0%,rgba(14,165,233,0.08),transparent_72%)] dark:bg-[radial-gradient(ellipse_80%_100%_at_50%_0%,rgba(94,234,212,0.06),transparent_72%)]"
+      />
+      <canvas
+        ref={canvasRef}
+        className="fixed inset-0 w-full h-full pointer-events-none z-[60] motion-reduce:hidden"
+        aria-hidden="true"
+      />
+    </>
+  );
 }

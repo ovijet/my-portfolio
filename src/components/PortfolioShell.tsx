@@ -110,7 +110,10 @@ export function PortfolioShell() {
 
   return (
     <>
-      <a className="skip" href="#about">
+      <a
+        href="#about"
+        className="fixed left-4 -top-16 focus:top-3 z-[300] px-[18px] py-2.5 rounded-full font-semibold no-underline bg-teal-600 text-white dark:bg-[#2dd4bf] dark:text-[#042f2e] transition-all duration-300"
+      >
         Skip to content
       </a>
 

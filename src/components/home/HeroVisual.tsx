@@ -42,7 +42,7 @@ export function HeroVisual({ name, role, holidayGreeting }: HeroVisualProps) {
     <div className="hero-visual">
       <div ref={imageWrapRef} className="hero-image">
         <Image
-          src="/images/hero-avatar.jpg"
+          src="/images/ovi.png"
           alt={`${name} — ${role}`}
           width={514}
           height={514}

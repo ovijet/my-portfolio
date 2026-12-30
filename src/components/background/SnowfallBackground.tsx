@@ -13,10 +13,10 @@ interface Snowflake {
   rot: number;
   vrot: number;
   alpha: number;
-  sprite: HTMLCanvasElement;
+  variant: 0 | 1;
 }
 
-function createSnowflakeSprite(variant: 0 | 1): HTMLCanvasElement {
+function createSnowflakeSprite(variant: 0 | 1, color: string): HTMLCanvasElement {
   const sc = document.createElement("canvas");
   const dim = 28;
   sc.width = dim;
@@ -26,7 +26,7 @@ function createSnowflakeSprite(variant: 0 | 1): HTMLCanvasElement {
   if (!sctx) return sc;
 
   sctx.translate(dim / 2, dim / 2);
-  sctx.strokeStyle = "#ffffff";
+  sctx.strokeStyle = color;
   sctx.lineCap = "round";
   sctx.lineWidth = variant === 0 ? 1.6 : 1.4;
 
@@ -73,7 +73,16 @@ export function SnowfallBackground() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const sprites = [createSnowflakeSprite(0), createSnowflakeSprite(1)];
+    const darkSprites: [HTMLCanvasElement, HTMLCanvasElement] = [
+      createSnowflakeSprite(0, "#ffffff"),
+      createSnowflakeSprite(1, "#ffffff"),
+    ];
+    const lightSprites: [HTMLCanvasElement, HTMLCanvasElement] = [
+      createSnowflakeSprite(0, "#0ea5e9"),
+      createSnowflakeSprite(1, "#0d9488"),
+    ];
+
+    let isLight = document.documentElement.dataset.theme === "light";
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -92,7 +101,7 @@ export function SnowfallBackground() {
       rot: Math.random() * Math.PI * 2,
       vrot: (Math.random() - 0.5) * 0.8,
       alpha: 0.18 + Math.random() * 0.3,
-      sprite: sprites[Math.random() < 0.5 ? 0 : 1],
+      variant: Math.random() < 0.5 ? 0 : 1,
     });
 
     const resize = () => {
@@ -113,6 +122,9 @@ export function SnowfallBackground() {
       lastTime = now;
       ctx.clearRect(0, 0, width, height);
 
+      const activeSprites = isLight ? lightSprites : darkSprites;
+      const alphaFactor = isLight ? 0.85 : 1;
+
       for (let i = 0; i < flakes.length; i++) {
         const flake = flakes[i];
         flake.phase += flake.freq * dt;
@@ -130,11 +142,11 @@ export function SnowfallBackground() {
         }
 
         ctx.save();
-        ctx.globalAlpha = flake.alpha;
+        ctx.globalAlpha = flake.alpha * alphaFactor;
         ctx.translate(flake.x, flake.y);
         ctx.rotate(flake.rot);
         ctx.drawImage(
-          flake.sprite,
+          activeSprites[flake.variant],
           -flake.size / 2,
           -flake.size / 2,
           flake.size,
@@ -156,6 +168,14 @@ export function SnowfallBackground() {
       }
     };
 
+    const themeObserver = new MutationObserver(() => {
+      isLight = document.documentElement.dataset.theme === "light";
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
     resize();
     window.addEventListener("resize", resize, { passive: true });
     document.addEventListener("visibilitychange", handleVisibility);
@@ -163,6 +183,7 @@ export function SnowfallBackground() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      themeObserver.disconnect();
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", handleVisibility);
     };
@@ -170,4 +191,3 @@ export function SnowfallBackground() {
 
   return <canvas ref={canvasRef} className="seasonal-snow" aria-hidden="true" />;
 }
-

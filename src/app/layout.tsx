@@ -28,20 +28,25 @@ const greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: "Alex Rivera — Web / Frontend Developer",
+  title: "Ovijit Halder — Web / Frontend Developer",
   description:
-    "Web / Frontend Developer building fast, production-ready websites and interactive web platforms with React, Next.js, and TypeScript.",
+    "Ovijit Halder — Web / Frontend Developer crafting fast, modern web applications with React, Next.js, TypeScript, and thoughtful UI/UX.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#17191c",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0b111e" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f9fc" },
+  ],
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`${bricolage.variable} ${instrument.variable} ${greatVibes.variable} h-full antialiased`}
     >
       <body className="is-winter min-h-full flex flex-col">{children}</body>

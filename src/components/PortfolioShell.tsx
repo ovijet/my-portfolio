@@ -1,18 +1,69 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { SITE_CONTENT, type Locale } from "@/config/site";
+import { PORTFOLIO_DATA } from "@/config/portfolio";
+import {
+  getServerThemeSnapshot,
+  getThemeSnapshot,
+  setTheme,
+  subscribeTheme,
+} from "@/lib/theme";
 import { Header } from "@/components/header/Header";
 import { CommandPalette } from "@/components/header/CommandPalette";
 import { HomeHero } from "@/components/home/HomeHero";
 import { HireChip } from "@/components/home/HireChip";
+import { AboutSection } from "@/components/about/AboutSection";
+import { ExperienceSection } from "@/components/experience/ExperienceSection";
+import { SkillsSection } from "@/components/skills/SkillsSection";
+import { ProjectsSection } from "@/components/projects/ProjectsSection";
+import { BlogSection } from "@/components/blog/BlogSection";
+import { ContactSection } from "@/components/contact/ContactSection";
+import { Footer } from "@/components/footer/Footer";
+import { BackToTop } from "@/components/ui/BackToTop";
+import { Toast, type ToastMessage } from "@/components/ui/Toast";
+
+const SECTION_IDS = [
+  "home",
+  "about",
+  "experience",
+  "skills",
+  "projects",
+  "blog",
+  "contact",
+] as const;
 
 export function PortfolioShell() {
   const [locale, setLocale] = useState<Locale>("en");
   const [activeSection, setActiveSection] = useState<string>("home");
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [toast, setToast] = useState<ToastMessage | null>(null);
+
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot
+  );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  }, [theme]);
 
   const content = SITE_CONTENT[locale];
+  const portfolio = PORTFOLIO_DATA[locale];
+
+  const showToast = useCallback(
+    (message: string, type: "success" | "error") => {
+      setToast({ id: Date.now(), message, type });
+    },
+    []
+  );
+
+  const dismissToast = useCallback(() => setToast(null), []);
 
   const handleSelectSection = useCallback((id: string) => {
     setActiveSection(id);
@@ -22,6 +73,7 @@ export function PortfolioShell() {
     }
   }, []);
 
+  // Global Ctrl+K / Cmd+K shortcut
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -33,18 +85,43 @@ export function PortfolioShell() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  // Live ScrollSpy for Header navigation
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-42% 0px -48% 0px" }
+    );
+
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
-      <a className="skip" href="#home">
+      <a className="skip" href="#about">
         Skip to content
       </a>
 
       <Header
         content={content}
         locale={locale}
+        theme={theme}
         activeSection={activeSection}
         onSelectSection={handleSelectSection}
         onChangeLocale={setLocale}
+        onToggleTheme={handleToggleTheme}
         onOpenCommandPalette={() => setPaletteOpen(true)}
       />
 
@@ -53,22 +130,46 @@ export function PortfolioShell() {
           content={content}
           onSelectProjects={() => handleSelectSection("projects")}
         />
+        <AboutSection about={portfolio.about} name={content.name} />
+        <ExperienceSection
+          experience={portfolio.experience}
+          education={portfolio.education}
+        />
+        <SkillsSection skills={portfolio.skills} />
+        <ProjectsSection
+          projects={portfolio.projects}
+          onSelectBlog={() => handleSelectSection("blog")}
+        />
+        <BlogSection blog={portfolio.blog} />
+        <ContactSection contact={portfolio.contact} onToast={showToast} />
       </main>
+
+      <Footer
+        name={content.name}
+        initials={content.initials}
+        footer={portfolio.footer}
+        onSelectSection={handleSelectSection}
+      />
 
       <HireChip
         label={content.hireChip}
         onSelectContact={() => handleSelectSection("contact")}
       />
 
+      <BackToTop label={portfolio.footer.backToTopLabel} />
+
+      <Toast toast={toast} onDismiss={dismissToast} />
+
       <CommandPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
         content={content}
         locale={locale}
+        theme={theme}
         onSelectSection={handleSelectSection}
         onChangeLocale={setLocale}
+        onToggleTheme={handleToggleTheme}
       />
     </>
   );
 }
-

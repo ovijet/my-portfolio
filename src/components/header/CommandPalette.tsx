@@ -8,6 +8,8 @@ import {
 } from "@/config/site";
 import { CloseIcon, SearchIcon } from "@/components/icons/Icons";
 
+import type { Theme } from "./ThemeToggle";
+
 interface CommandItem {
   id: string;
   group: string;
@@ -22,8 +24,10 @@ interface CommandPaletteProps {
   onClose: () => void;
   content: SiteContent;
   locale: Locale;
+  theme: Theme;
   onSelectSection: (id: string) => void;
   onChangeLocale: (next: Locale) => void;
+  onToggleTheme: () => void;
 }
 
 function fuzzyMatch(query: string, text: string): boolean {
@@ -42,8 +46,10 @@ export function CommandPalette({
   onClose,
   content,
   locale,
+  theme,
   onSelectSection,
   onChangeLocale,
+  onToggleTheme,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -63,10 +69,31 @@ export function CommandPalette({
 
     const actionCommands: CommandItem[] = [
       {
+        id: "toggle-theme",
+        group: locale === "en" ? "Preferences" : "সেটিংস",
+        title:
+          theme === "dark"
+            ? locale === "en"
+              ? "Switch to Light Mode"
+              : "লাইট মোড চালু করুন"
+            : locale === "en"
+              ? "Switch to Dark Mode"
+              : "ডার্ক মোড চালু করুন",
+        subtitle:
+          theme === "dark" ? "Porcelain Light + Teal" : "Midnight Obsidian + Teal",
+        shortcut: "T",
+        action: () => {
+          onToggleTheme();
+          onClose();
+        },
+      },
+      {
         id: "switch-lang",
         group: locale === "en" ? "Preferences" : "সেটিংস",
         title:
-          locale === "en" ? "Switch language to বাংলা" : "Switch language to English",
+          locale === "en"
+            ? "Switch language to বাংলা"
+            : "Switch language to English",
         subtitle: locale === "en" ? "Bengali (BN)" : "English (EN)",
         shortcut: "L",
         action: () => {
@@ -87,7 +114,15 @@ export function CommandPalette({
     ];
 
     return [...navCommands, ...actionCommands];
-  }, [content.nav, locale, onChangeLocale, onClose, onSelectSection]);
+  }, [
+    content.nav,
+    locale,
+    onChangeLocale,
+    onClose,
+    onSelectSection,
+    onToggleTheme,
+    theme,
+  ]);
 
   const filtered = useMemo(
     () =>
@@ -143,8 +178,8 @@ export function CommandPalette({
       onKeyDown={handleKeyDown}
     >
       <div className="vcp-dialog">
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[rgba(243,244,242,0.12)]">
-          <SearchIcon className="w-[18px] h-[18px] text-[rgba(243,244,242,0.55)] shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border)]">
+          <SearchIcon className="w-[18px] h-[18px] text-[var(--text-muted)] shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -154,13 +189,13 @@ export function CommandPalette({
               setActiveIndex(0);
             }}
             placeholder={content.searchPlaceholder}
-            className="flex-1 min-w-0 bg-transparent border-0 text-[15px] text-[#f3f4f2] placeholder:text-[rgba(243,244,242,0.5)] outline-none"
+            className="flex-1 min-w-0 bg-transparent border-0 text-[15px] text-[var(--text)] placeholder:text-[var(--text-muted)] outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="w-[30px] h-[30px] rounded-lg inline-flex items-center justify-center text-[rgba(243,244,242,0.55)] hover:bg-[#24272b] hover:text-[#f3f4f2] transition-colors cursor-pointer"
+            className="w-[30px] h-[30px] rounded-lg inline-flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--surface)] hover:text-[var(--text)] transition-colors cursor-pointer"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
@@ -168,7 +203,7 @@ export function CommandPalette({
 
         <div className="max-h-[min(60vh,420px)] overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <p className="py-7 px-4 text-center text-sm text-[rgba(243,244,242,0.55)]">
+            <p className="py-7 px-4 text-center text-sm text-[var(--text-muted)]">
               {content.emptySearch}
             </p>
           ) : (
@@ -180,7 +215,7 @@ export function CommandPalette({
               return (
                 <div key={item.id}>
                   {showGroup && (
-                    <div className="px-2.5 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[rgba(243,244,242,0.5)]">
+                    <div className="px-2.5 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
                       {item.group}
                     </div>
                   )}
@@ -190,24 +225,24 @@ export function CommandPalette({
                     onClick={item.action}
                     className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-[10px] text-left transition-colors cursor-pointer ${
                       isActive
-                        ? "bg-[#24272b] text-[#f3f4f2]"
-                        : "bg-transparent text-[rgba(243,244,242,0.82)]"
+                        ? "bg-[var(--surface-2)] text-[var(--text)]"
+                        : "bg-transparent text-[var(--text-secondary)]"
                     }`}
                   >
                     <div className="min-w-0 flex flex-col">
                       <span
                         className={`text-sm font-medium truncate ${
-                          isActive ? "text-[#c5f467]" : ""
+                          isActive ? "text-[var(--accent-light)]" : ""
                         }`}
                       >
                         {item.title}
                       </span>
-                      <span className="text-xs text-[rgba(243,244,242,0.5)] truncate">
+                      <span className="text-xs text-[var(--text-muted)] truncate">
                         {item.subtitle}
                       </span>
                     </div>
                     {item.shortcut && (
-                      <kbd className="px-1.5 py-0.5 text-[11px] font-semibold rounded-md border border-[rgba(243,244,242,0.12)] bg-[#2e3237] text-[rgba(243,244,242,0.65)]">
+                      <kbd className="px-1.5 py-0.5 text-[11px] font-semibold rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)]">
                         {item.shortcut}
                       </kbd>
                     )}
@@ -218,7 +253,7 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-[rgba(243,244,242,0.12)] text-xs text-[rgba(243,244,242,0.52)]">
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-[var(--border)] text-xs text-[var(--text-muted)]">
           <div className="flex items-center gap-3">
             <span>↑↓ Navigate</span>
             <span>↵ Select</span>
@@ -230,4 +265,3 @@ export function CommandPalette({
     </div>
   );
 }
-

@@ -31,13 +31,13 @@ export interface SiteContent {
 
 export const SITE_CONTENT: Record<Locale, SiteContent> = {
   en: {
-    name: "Alex Rivera",
-    initials: "AR",
+    name: "Ovijit Halder",
+    initials: "OH",
     role: "Web / Frontend Developer",
     taglineSuffix:
-      "React • Next.js • TypeScript • JavaScript • Tailwind CSS • REST APIs • CI/CD | High-Performance Web Apps | Clean Architecture",
+      "React • Next.js • TypeScript • JavaScript • Tailwind CSS • REST APIs • UI/UX Engineering | High-Performance Web Apps",
     description:
-      "I build fast, production-ready websites and interactive web platforms — from sleek developer portfolios and SaaS interfaces to full-stack Next.js & TypeScript apps — always shipping clean, accessible, well-crafted code.",
+      "I craft fast, production-ready websites and modern web applications — combining thoughtful UI/UX design with clean Next.js, React, and TypeScript architecture to deliver smooth, accessible user experiences.",
     ctaHeader: "Get in touch",
     ctaCv: "View CV",
     ctaProjects: "View projects",
@@ -57,18 +57,18 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
     ],
   },
   bn: {
-    name: "Alex Rivera",
-    initials: "AR",
+    name: "অভিজিৎ হালদার",
+    initials: "OH",
     role: "ওয়েব / ফ্রন্টএন্ড ডেভেলপার",
     taglineSuffix:
-      "React • Next.js • TypeScript • JavaScript • Tailwind CSS • REST APIs • CI/CD | হাই-পারফরম্যান্স ওয়েব অ্যাপস",
+      "React • Next.js • TypeScript • JavaScript • Tailwind CSS • REST APIs • UI/UX | হাই-পারফরম্যান্স ওয়েব অ্যাপস",
     description:
-      "আমি দ্রুত, প্রোডাকশন-রেডি ওয়েবসাইট এবং ইন্টারঅ্যাক্টিভ ওয়েব প্ল্যাটফর্ম তৈরি করি — আধুনিক পোর্টফোলিও থেকে শুরু করে ফুল-স্ট্যাক Next.js ও TypeScript অ্যাপ্লিকেশন পর্যন্ত, পরিচ্ছন্ন এবং মানসম্মত কোডের সাথে।",
+      "আমি দ্রুত, প্রোডাকশন-রেডি ওয়েবসাইট এবং আধুনিক ওয়েব অ্যাপ্লিকেশন তৈরি করি — নান্দনিক UI/UX ডিজাইনের সাথে পরিচ্ছন্ন Next.js, React ও TypeScript কোডের সমন্বয়ে।",
     ctaHeader: "যোগাযোগ করুন",
     ctaCv: "সিভি দেখুন",
     ctaProjects: "প্রজেক্ট দেখুন",
     hireChip: "নতুন সুযোগের জন্য উন্মুক্ত",
-    holidayGreeting: "Happy Holidays",
+    holidayGreeting: "শুভ ছুটির দিন",
     searchLabel: "সাইট কমান্ড খুঁজুন",
     searchPlaceholder: "সেকশন, অ্যাকশন বা লিংক খুঁজুন...",
     emptySearch: "কোনো কমান্ড পাওয়া যায়নি।",
@@ -90,6 +90,5 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { id: "x", label: "X", href: "https://x.com" },
   { id: "instagram", label: "Instagram", href: "https://instagram.com" },
   { id: "facebook", label: "Facebook", href: "https://facebook.com" },
-  { id: "email", label: "Email", href: "mailto:hello@example.com" },
+  { id: "email", label: "Email", href: "mailto:hello@ovijithalder.dev" },
 ];
-

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  CV_URL,
   SOCIAL_LINKS,
   type Locale,
   type SiteContent,
@@ -68,6 +69,17 @@ export function CommandPalette({
 
     const actionCommands: CommandItem[] = [
       {
+        id: "open-cv",
+        group: locale === "en" ? "Quick Actions" : "দ্রুত অ্যাকশন",
+        title: content.ctaCv,
+        subtitle: "Google Drive · PDF",
+        shortcut: "C",
+        action: () => {
+          window.open(CV_URL, "_blank", "noopener,noreferrer");
+          onClose();
+        },
+      },
+      {
         id: "toggle-theme",
         group: locale === "en" ? "Preferences" : "সেটিংস",
         title:
@@ -116,6 +128,7 @@ export function CommandPalette({
 
     return [...navCommands, ...actionCommands];
   }, [
+    content.ctaCv,
     content.nav,
     locale,
     onChangeLocale,

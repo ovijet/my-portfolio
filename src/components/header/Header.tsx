@@ -105,7 +105,7 @@ export function Header({
 
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
 
-          <LanguageMenu locale={locale} onChange={onChangeLocale} />
+          {/* <LanguageMenu locale={locale} onChange={onChangeLocale} /> */}
 
           <a
             href="#contact"

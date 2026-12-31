@@ -7,7 +7,7 @@ export interface NavItem {
 }
 
 export interface SocialLink {
-  id: "github" | "linkedin" | "x" | "instagram" | "facebook" | "email";
+  id: "github" | "linkedin" | "whatsapp" | "facebook" | "email";
   label: string;
   href: string;
 }
@@ -33,15 +33,15 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
   en: {
     name: "Ovijit Halder",
     initials: "OH",
-    role: "Web / Frontend Developer",
+    role: "Full Stack & MERN Stack Developer",
     taglineSuffix:
-      "React • Next.js • TypeScript • JavaScript • Tailwind CSS • REST APIs • UI/UX Engineering | High-Performance Web Apps",
+      "MongoDB • Express.js • React • Node.js • Next.js • TypeScript • REST APIs • JWT Auth | Scalable End-to-End Web Apps",
     description:
-      "I craft fast, production-ready websites and modern web applications — combining thoughtful UI/UX design with clean Next.js, React, and TypeScript architecture to deliver smooth, accessible user experiences.",
+      "I build scalable, production-ready full-stack web applications using the MERN stack and Next.js — crafting responsive React frontends, secure Node.js & Express REST APIs, and clean MongoDB / PostgreSQL database architectures.",
     ctaHeader: "Get in touch",
     ctaCv: "View CV",
     ctaProjects: "View projects",
-    hireChip: "Open to new roles",
+    hireChip: "Open to Full-Stack roles",
     holidayGreeting: "Happy Holidays",
     searchLabel: "Search site commands",
     searchPlaceholder: "Search sections, actions, or links...",
@@ -59,15 +59,15 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
   bn: {
     name: "অভিজিৎ হালদার",
     initials: "OH",
-    role: "ওয়েব / ফ্রন্টএন্ড ডেভেলপার",
+    role: "ফুল স্ট্যাক ও MERN স্ট্যাক ডেভেলপার",
     taglineSuffix:
-      "React • Next.js • TypeScript • JavaScript • Tailwind CSS • REST APIs • UI/UX | হাই-পারফরম্যান্স ওয়েব অ্যাপস",
+      "MongoDB • Express.js • React • Node.js • Next.js • TypeScript • REST APIs • JWT Auth | স্কেলেবল ওয়েব অ্যাপস",
     description:
-      "আমি দ্রুত, প্রোডাকশন-রেডি ওয়েবসাইট এবং আধুনিক ওয়েব অ্যাপ্লিকেশন তৈরি করি — নান্দনিক UI/UX ডিজাইনের সাথে পরিচ্ছন্ন Next.js, React ও TypeScript কোডের সমন্বয়ে।",
+      "আমি MERN স্ট্যাক এবং Next.js দিয়ে স্কেলেবল, প্রোডাকশন-রেডি ফুল-স্ট্যাক ওয়েব অ্যাপ্লিকেশন তৈরি করি — আধুনিক React ফ্রন্টএন্ড, নিরাপদ Node.js ও Express REST API এবং সুগঠিত MongoDB / PostgreSQL ডাটাবেস আর্কিটেকচারের সমন্বয়ে।",
     ctaHeader: "যোগাযোগ করুন",
     ctaCv: "সিভি দেখুন",
     ctaProjects: "প্রজেক্ট দেখুন",
-    hireChip: "নতুন সুযোগের জন্য উন্মুক্ত",
+    hireChip: "ফুল-স্ট্যাক রোলের জন্য উন্মুক্ত",
     holidayGreeting: "শুভ ছুটির দিন",
     searchLabel: "সাইট কমান্ড খুঁজুন",
     searchPlaceholder: "সেকশন, অ্যাকশন বা লিংক খুঁজুন...",
@@ -84,11 +84,25 @@ export const SITE_CONTENT: Record<Locale, SiteContent> = {
   },
 };
 
+export const CV_URL =
+  "https://drive.google.com/file/d/18cUbZ2ZdCqxKy6cQ5pyAjkw-ZMnmiwWc/view?usp=sharing";
+
 export const SOCIAL_LINKS: SocialLink[] = [
-  { id: "github", label: "GitHub", href: "https://github.com" },
-  { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" },
-  { id: "x", label: "X", href: "https://x.com" },
-  { id: "instagram", label: "Instagram", href: "https://instagram.com" },
-  { id: "facebook", label: "Facebook", href: "https://facebook.com" },
-  { id: "email", label: "Email", href: "mailto:hello@ovijithalder.dev" },
+  { id: "github", label: "GitHub", href: "https://github.com/ovijet" },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/ovijit-halder-1b26a9252/",
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    href: "https://wa.me/8801857979055",
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    href: "https://www.facebook.com/ovijit143",
+  },
+  { id: "email", label: "Email", href: "mailto:ovijethalder143@gmail.com" },
 ];

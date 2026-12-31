@@ -24,7 +24,7 @@ export function ProjectPreview({ variant, badge }: ProjectPreviewProps) {
           {badge}
         </span>
         <span className="text-[10px] font-mono text-[rgba(203,213,225,0.45)]">
-          v2.4
+          MERN
         </span>
       </div>
 
@@ -33,13 +33,13 @@ export function ProjectPreview({ variant, badge }: ProjectPreviewProps) {
         {variant === "analytics" && (
           <div className="w-full space-y-2.5">
             <div className="grid grid-cols-3 gap-2">
-              {["24.8k", "99.4%", "0.4s"].map((v, idx) => (
+              {["24.8k", "99.9%", "42ms"].map((v, idx) => (
                 <div
                   key={v}
                   className="rounded-lg bg-[#111a2e]/90 border border-white/10 px-2.5 py-2"
                 >
                   <div className="text-[9px] text-slate-400">
-                    {idx === 0 ? "Active" : idx === 1 ? "Uptime" : "Latency"}
+                    {idx === 0 ? "Users" : idx === 1 ? "API SLA" : "P95"}
                   </div>
                   <div className="text-xs font-bold text-[#5eead4] mt-0.5">
                     {v}
@@ -65,69 +65,36 @@ export function ProjectPreview({ variant, badge }: ProjectPreviewProps) {
           </div>
         )}
 
-        {variant === "design-system" && (
-          <div className="w-full space-y-2.5">
-            <div className="flex gap-2">
-              {["#0b111e", "#131c2e", "#2dd4bf", "#38bdf8", "#f1f5f9"].map(
-                (swatch) => (
-                  <div
-                    key={swatch}
-                    className="flex-1 h-10 rounded-lg border border-white/15 shadow-sm"
-                    style={{ background: swatch }}
-                  />
-                )
-              )}
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-[10px] font-semibold bg-[#2dd4bf] text-[#042f2e]">
-                Primary
-              </span>
-              <span className="px-3 py-1 rounded-full text-[10px] font-semibold bg-[#2dd4bf]/15 text-[#5eead4] border border-[#2dd4bf]/40">
-                Outline
-              </span>
-              <span className="px-3 py-1 rounded-full text-[10px] font-semibold bg-white/5 text-slate-300 border border-white/10">
-                Ghost
-              </span>
-            </div>
-          </div>
-        )}
-
-        {variant === "palette" && (
-          <div className="w-full rounded-xl bg-[#0f1729] border border-[#2dd4bf]/30 p-2.5 shadow-lg space-y-1.5">
-            <div className="flex items-center justify-between px-2 py-1 rounded-md bg-white/5 text-[10px] text-slate-300">
-              <span>Search commands...</span>
-              <span className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[9px]">
-                ⌘K
-              </span>
-            </div>
-            <div className="px-2 py-1.5 rounded-md bg-[#2dd4bf]/15 text-[10px] font-semibold text-[#5eead4] flex justify-between">
-              <span>Jump to Projects</span>
-              <span className="opacity-70">↵</span>
-            </div>
-            <div className="px-2 py-1 rounded-md text-[10px] text-slate-400">
-              Switch Theme · Copy Email
-            </div>
-          </div>
-        )}
-
         {variant === "commerce" && (
           <div className="w-full grid grid-cols-3 gap-2">
-            {[0, 1, 2].map((card) => (
+            {[
+              { tag: "In Stock", price: "$89" },
+              { tag: "Featured", price: "$129" },
+              { tag: "New", price: "$64" },
+            ].map((card, idx) => (
               <div
-                key={card}
+                key={card.tag}
                 className="rounded-lg bg-[#111a2e] border border-white/10 p-2 space-y-1.5"
               >
                 <div
-                  className="h-12 rounded-md"
+                  className="h-11 rounded-md flex items-end p-1.5"
                   style={{
                     background:
-                      card === 1
-                        ? "linear-gradient(135deg, rgba(45,212,191,0.35), rgba(56,189,248,0.2))"
+                      idx === 1
+                        ? "linear-gradient(135deg, rgba(45,212,191,0.35), rgba(56,189,248,0.22))"
                         : "rgba(255,255,255,0.06)",
                   }}
-                />
-                <div className="h-1.5 w-3/4 rounded bg-white/20" />
-                <div className="h-1.5 w-1/2 rounded bg-[#2dd4bf]/60" />
+                >
+                  <span className="text-[8.5px] font-semibold text-white/80">
+                    {card.tag}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div className="h-1.5 w-1/2 rounded bg-white/20" />
+                  <span className="text-[9.5px] font-bold text-[#5eead4]">
+                    {card.price}
+                  </span>
+                </div>
               </div>
             ))}
           </div>
@@ -135,7 +102,7 @@ export function ProjectPreview({ variant, badge }: ProjectPreviewProps) {
 
         {variant === "realtime" && (
           <div className="w-full grid grid-cols-3 gap-2">
-            {["Todo", "Active", "Shipped"].map((col, idx) => (
+            {["Backlog", "In Progress", "Deployed"].map((col, idx) => (
               <div
                 key={col}
                 className="rounded-lg bg-[#111a2e]/90 border border-white/10 p-2 space-y-1.5"
@@ -156,16 +123,59 @@ export function ProjectPreview({ variant, badge }: ProjectPreviewProps) {
           </div>
         )}
 
-        {variant === "cli" && (
+        {variant === "auth" && (
           <div className="w-full rounded-xl bg-[#070c17] border border-white/10 p-3 font-mono text-[10px] leading-relaxed text-slate-300 space-y-1">
             <div>
-              <span className="text-[#2dd4bf]">$</span> npx canvas-fx init
+              <span className="text-[#2dd4bf]">POST</span> /api/v1/auth/refresh
             </div>
             <div className="text-slate-400">
-              ✓ Offscreen crystal sprites (28×28)
+              ✓ Zod Schema · HttpOnly JWT Cookie
             </div>
             <div className="text-[#5eead4]">
-              ✓ 60 FPS · DPR 2x · Reduced-motion safe
+              ✓ 200 OK · RBAC Middleware Verified
+            </div>
+          </div>
+        )}
+
+        {variant === "lms" && (
+          <div className="w-full space-y-2">
+            <div className="rounded-lg bg-[#111a2e]/90 border border-white/10 p-2.5 flex items-center justify-between">
+              <div className="space-y-1">
+                <div className="text-[10px] font-semibold text-white">
+                  MERN Full-Stack Bootcamp
+                </div>
+                <div className="text-[9px] text-slate-400">
+                  18 / 24 Lessons Completed
+                </div>
+              </div>
+              <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-[#2dd4bf]/20 text-[#5eead4]">
+                75%
+              </span>
+            </div>
+            <div className="h-2 rounded-full bg-white/10 overflow-hidden">
+              <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-[#2dd4bf] to-[#38bdf8]" />
+            </div>
+          </div>
+        )}
+
+        {variant === "clinic" && (
+          <div className="w-full rounded-xl bg-[#111a2e]/90 border border-[#2dd4bf]/25 p-2.5 space-y-2">
+            <div className="flex items-center justify-between text-[10px]">
+              <span className="font-semibold text-white">Dr. Appointment</span>
+              <span className="px-2 py-0.5 rounded-full text-[9px] bg-[#2dd4bf]/20 text-[#5eead4]">
+                Confirmed
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-1.5 text-center font-mono text-[9px]">
+              <span className="py-1 rounded bg-white/5 text-slate-400">
+                10:00 AM
+              </span>
+              <span className="py-1 rounded bg-[#2dd4bf] text-[#042f2e] font-bold">
+                11:30 AM
+              </span>
+              <span className="py-1 rounded bg-white/5 text-slate-400">
+                02:00 PM
+              </span>
             </div>
           </div>
         )}
@@ -173,4 +183,3 @@ export function ProjectPreview({ variant, badge }: ProjectPreviewProps) {
     </div>
   );
 }
-

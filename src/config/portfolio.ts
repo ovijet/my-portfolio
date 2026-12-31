@@ -1,5 +1,21 @@
 import type { Locale } from "./site";
 
+export interface FeaturedExperience {
+  cardBadge: string;
+  journeyBadge: string;
+  role: string;
+  company: string;
+  employmentType: string;
+  highlightValue: string;
+  highlightTitle: string;
+  highlightSubtitle: string;
+  motto: string;
+  responsibilitiesHeading: string;
+  responsibilities: string[];
+  technologiesHeading: string;
+  technologies: SkillItem[];
+}
+
 export interface TimelineEntry {
   id: string;
   start: string;
@@ -14,9 +30,46 @@ export interface TimelineEntry {
   plain?: boolean;
 }
 
-export interface SkillGroup {
-  key: string;
-  items: string[];
+export type SkillCategoryId = "frontend" | "backend" | "database" | "tools";
+
+export type SkillIconId =
+  | "react"
+  | "nextjs"
+  | "typescript"
+  | "javascript"
+  | "tailwind"
+  | "redux"
+  | "html5"
+  | "css3"
+  | "nodejs"
+  | "express"
+  | "restapi"
+  | "jwt"
+  | "zod"
+  | "firebase"
+  | "mongodb"
+  | "postgresql"
+  | "mongoose"
+  | "sql"
+  | "git"
+  | "github"
+  | "postman"
+  | "vscode"
+  | "figma"
+  | "vercel"
+  | "vite"
+  | "axios";
+
+export interface SkillItem {
+  id: SkillIconId;
+  name: string;
+}
+
+export interface SkillCategory {
+  id: SkillCategoryId;
+  title: string;
+  accent: "teal" | "emerald" | "sky" | "cyan";
+  items: SkillItem[];
 }
 
 export type ProjectCategory = "all" | "apps" | "ui" | "opensource";
@@ -56,8 +109,10 @@ export interface PortfolioData {
   };
   experience: {
     label: string;
-    heading: string;
-    items: TimelineEntry[];
+    headingPrefix: string;
+    headingHighlight: string;
+    subtitle: string;
+    featured: FeaturedExperience;
   };
   education: {
     label: string;
@@ -68,9 +123,8 @@ export interface PortfolioData {
   skills: {
     label: string;
     heading: string;
-    terminalTitle: string;
-    winterBadge: string;
-    groups: SkillGroup[];
+    subtitle: string;
+    categories: SkillCategory[];
   };
   projects: {
     label: string;
@@ -130,52 +184,46 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
         "Beyond client and team work, I enjoy experimenting with zero-dependency micro-interactions, performance profiling, and open-source UI utilities. Currently open to remote, hybrid, and full-time engineering roles.",
       ],
       stats: [
-        { value: "40+", label: "Shipped interfaces" },
+        { value: "ZSI.AI", label: "Paid Frontend Intern" },
         { value: "99+", label: "Lighthouse scores" },
-        { value: "3+ yrs", label: "Frontend & UI/UX" },
+        { value: "26+", label: "Modern tech & tools" },
       ],
     },
     experience: {
-      label: "Experience",
-      heading: "Where I've worked",
-      items: [
-        {
-          id: "exp-1",
-          start: "Jan 2025",
-          end: "Present",
-          title: "Frontend Engineer & UI Developer",
-          org: "NovaStack Digital Studio · Remote",
-          bullets: [
-            "Architected modular Next.js App Router and TypeScript frontends for SaaS dashboards and marketing platforms with sub-second Largest Contentful Paint.",
-            "Built a reusable token-driven component library in Tailwind CSS, cutting feature delivery time across client projects by 40%.",
-            "Collaborated closely with product designers to implement accessible keyboard navigation, micro-interactions, and responsive layouts.",
-            "Maintained automated CI/CD checks with TypeScript strict mode, ESLint, and preview deployments on Vercel.",
-          ],
-        },
-        {
-          id: "exp-2",
-          start: "Mar 2024",
-          end: "Dec 2024",
-          title: "Junior Web Developer",
-          org: "PixelCraft Web Labs · Dhaka",
-          bullets: [
-            "Translated Figma designs into responsive, cross-browser production interfaces using React, TypeScript, and modern CSS Grid/Flexbox.",
-            "Integrated REST APIs, authentication flows, and dynamic filtering/search modules for multi-page client portals.",
-            "Optimized bundle sizes, image delivery, and Core Web Vitals, pushing client sites above 95+ Performance and SEO scores.",
-          ],
-        },
-        {
-          id: "exp-3",
-          start: "Jun 2023",
-          end: "Feb 2024",
-          title: "Freelance UI/UX & Frontend Developer",
-          org: "Independent · Remote",
-          bullets: [
-            "Designed and shipped bespoke landing pages, developer portfolios, and e-commerce storefronts from wireframe to deployment.",
-            "Created interactive prototypes in Figma and delivered clean, maintainable handoff code for founders and startups.",
-          ],
-        },
-      ],
+      label: "Career Journey",
+      headingPrefix: "Work",
+      headingHighlight: "Experience",
+      subtitle: "Turning knowledge into real-world digital solutions.",
+      featured: {
+        cardBadge: "Professional Experience",
+        journeyBadge: "Paid Internship",
+        role: "Frontend Developer",
+        company: "ZSI.AI",
+        employmentType: "Paid Internship · Frontend Development",
+        highlightValue: "ZSI.AI",
+        highlightTitle: "Paid Internship",
+        highlightSubtitle: "Frontend Developer",
+        motto: "LEARN. COLLABORATE. BUILD.",
+        responsibilitiesHeading: "Roles & Responsibilities",
+        responsibilities: [
+          "Developed responsive and user-friendly web applications.",
+          "Built modern frontend interfaces using React.js and Next.js.",
+          "Managed application state efficiently using Redux & TypeScript.",
+          "Collaborated with designers and backend developers at ZSI.AI.",
+          "Improved website usability, accessibility, and frontend performance.",
+        ],
+        technologiesHeading: "Technologies Used",
+        technologies: [
+          { id: "react", name: "React.js" },
+          { id: "nextjs", name: "Next.js" },
+          { id: "typescript", name: "TypeScript" },
+          { id: "redux", name: "Redux" },
+          { id: "javascript", name: "JavaScript" },
+          { id: "tailwind", name: "Tailwind CSS" },
+          { id: "html5", name: "HTML5" },
+          { id: "css3", name: "CSS3" },
+        ],
+      },
     },
     education: {
       label: "Education",
@@ -215,55 +263,61 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
     skills: {
       label: "Skills",
       heading: "Technologies I work with",
-      terminalTitle: "~/ovijit.dev — cat stack.json",
-      winterBadge: " · midnight_mode",
-      groups: [
+      subtitle:
+        "Technologies and tools I use to build modern, scalable, and meaningful web applications.",
+      categories: [
         {
-          key: "core",
-          items: ["TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "SQL"],
-        },
-        {
-          key: "frontend",
+          id: "frontend",
+          title: "Frontend Development",
+          accent: "teal",
           items: [
-            "React 19",
-            "Next.js",
-            "Tailwind CSS",
-            "Framer Motion",
-            "Canvas 2D",
-            "SVG Animation",
+            { id: "react", name: "React" },
+            { id: "nextjs", name: "Next.js" },
+            { id: "typescript", name: "TypeScript" },
+            { id: "javascript", name: "JavaScript" },
+            { id: "tailwind", name: "Tailwind CSS" },
+            { id: "redux", name: "Redux" },
+            { id: "html5", name: "HTML5" },
+            { id: "css3", name: "CSS3" },
           ],
         },
         {
-          key: "backend",
+          id: "backend",
+          title: "Backend Development",
+          accent: "emerald",
           items: [
-            "Node.js",
-            "REST APIs",
-            "PostgreSQL",
-            "Supabase",
-            "Prisma",
-            "MongoDB",
+            { id: "nodejs", name: "Node.js" },
+            { id: "express", name: "Express.js" },
+            { id: "restapi", name: "REST API" },
+            { id: "jwt", name: "JWT" },
+            { id: "zod", name: "Zod" },
+            { id: "firebase", name: "Firebase" },
           ],
         },
         {
-          key: "ui_ux",
+          id: "database",
+          title: "Database & ORM",
+          accent: "sky",
           items: [
-            "Figma",
-            "Design Systems",
-            "Responsive Design",
-            "Accessibility (WCAG)",
-            "Micro-Interactions",
-            "Prototyping",
+            { id: "mongodb", name: "MongoDB" },
+            { id: "postgresql", name: "PostgreSQL" },
+            { id: "mongoose", name: "Mongoose" },
+            { id: "sql", name: "SQL" },
           ],
         },
         {
-          key: "workflow",
+          id: "tools",
+          title: "Tools & Platforms",
+          accent: "cyan",
           items: [
-            "Git",
-            "GitHub Actions",
-            "Vercel",
-            "Core Web Vitals",
-            "SEO",
-            "Clean Architecture",
+            { id: "git", name: "Git" },
+            { id: "github", name: "GitHub" },
+            { id: "postman", name: "Postman" },
+            { id: "vscode", name: "VS Code" },
+            { id: "figma", name: "Figma" },
+            { id: "vercel", name: "Vercel" },
+            { id: "vite", name: "Vite" },
+            { id: "axios", name: "Axios" },
           ],
         },
       ],
@@ -480,51 +534,46 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
         "ক্লায়েন্ট ও টিম প্রজেক্টের পাশাপাশি আমি লাইটওয়েট মাইক্রো-ইন্টারঅ্যাকশন, পারফরম্যান্স অপটিমাইজেশন এবং ওপেন-সোর্স UI টুল নিয়ে কাজ করি। রিমোট, হাইব্রিড বা ফুল-টাইম রোল-এর জন্য উন্মুক্ত।",
       ],
       stats: [
-        { value: "৪০+", label: "সম্পন্ন ইন্টারফেস" },
+        { value: "ZSI.AI", label: "পেইড ফ্রন্টএন্ড ইন্টার্ন" },
         { value: "৯৯+", label: "লাইটহাউস স্কোর" },
-        { value: "৩+ বছর", label: "ফ্রন্টএন্ড ও UI/UX" },
+        { value: "২৬+", label: "আধুনিক প্রযুক্তি ও টুলস" },
       ],
     },
     experience: {
-      label: "অভিজ্ঞতা",
-      heading: "কাজের অভিজ্ঞতা",
-      items: [
-        {
-          id: "exp-1",
-          start: "জানু ২০২৫",
-          end: "বর্তমান",
-          title: "ফ্রন্টএন্ড ইঞ্জিনিয়ার ও UI ডেভেলপার",
-          org: "NovaStack Digital Studio · রিমোট",
-          bullets: [
-            "Next.js App Router ও TypeScript দিয়ে মডুলার SaaS ড্যাশবোর্ড এবং হাই-পারফরম্যান্স ওয়েব প্ল্যাটফর্ম তৈরি করেছি।",
-            "Tailwind CSS-এ রিইউজেবল টোকেন-ভিত্তিক কম্পোনেন্ট লাইব্রেরি তৈরি করে ডেলিভারি স্পিড ৪০% বাড়িয়েছি।",
-            "ডিজাইনারদের সাথে কাজ করে অ্যাক্সেসিবল কীবোর্ড নেভিগেশন ও স্মুথ মাইক্রো-ইন্টারঅ্যাকশন বাস্তবায়ন করেছি।",
-          ],
-        },
-        {
-          id: "exp-2",
-          start: "মার্চ ২০২৪",
-          end: "ডিসে ২০২৪",
-          title: "জুনিয়র ওয়েব ডেভেলপার",
-          org: "PixelCraft Web Labs · ঢাকা",
-          bullets: [
-            "Figma ডিজাইন থেকে পিক্সেল-পারফেক্ট রেসপন্সিভ React ও TypeScript ইন্টারফেস তৈরি করেছি।",
-            "REST API ইন্টিগ্রেশন, ডাইনামিক সার্চ ও ফিল্টারিং সিস্টেম ডেভেলপ করেছি।",
-            "Core Web Vitals অপটিমাইজ করে ক্লায়েন্ট ওয়েবসাইটে ৯৫+ পারফরম্যান্স স্কোর নিশ্চিত করেছি।",
-          ],
-        },
-        {
-          id: "exp-3",
-          start: "জুন ২০২৩",
-          end: "ফেব্রু ২০২৪",
-          title: "ফ্রিল্যান্স UI/UX ও ফ্রন্টএন্ড ডেভেলপার",
-          org: "স্বাধীন · রিমোট",
-          bullets: [
-            "স্টার্টআপ ও ক্লায়েন্টদের জন্য ল্যান্ডিং পেজ, পোর্টফোলিও এবং ই-কমার্স স্টোরফ্রন্ট ডিজাইন ও ডেভেলপ করেছি।",
-            "Figma প্রোটোটাইপ থেকে ক্লিন ও মেইনটেইনেবল প্রোডাকশন কোড ডেলিভারি দিয়েছি।",
-          ],
-        },
-      ],
+      label: "ক্যারিয়ার জার্নি",
+      headingPrefix: "কাজের",
+      headingHighlight: "অভিজ্ঞতা",
+      subtitle: "জ্ঞানকে বাস্তব ডিজিটাল সলিউশনে রূপান্তর করছি।",
+      featured: {
+        cardBadge: "প্রফেশনাল এক্সপেরিয়েন্স",
+        journeyBadge: "পেইড ইন্টার্নশিপ",
+        role: "Frontend Developer",
+        company: "ZSI.AI",
+        employmentType: "পেইড ইন্টার্নশিপ · ফ্রন্টএন্ড ডেভেলপমেন্ট",
+        highlightValue: "ZSI.AI",
+        highlightTitle: "পেইড ইন্টার্নশিপ",
+        highlightSubtitle: "ফ্রন্টএন্ড ডেভেলপার",
+        motto: "LEARN. COLLABORATE. BUILD.",
+        responsibilitiesHeading: "দায়িত্ব ও কাজসমূহ",
+        responsibilities: [
+          "রেসপন্সিভ এবং ইউজার-ফ্রেন্ডলি ওয়েব অ্যাপ্লিকেশন ডেভেলপ করেছি।",
+          "React.js ও Next.js ব্যবহার করে আধুনিক ফ্রন্টএন্ড ইন্টারফেস তৈরি করেছি।",
+          "Redux এবং TypeScript দিয়ে অ্যাপ্লিকেশন স্টেট দক্ষতার সাথে ম্যানেজ করেছি।",
+          "ZSI.AI-এর ডিজাইনার ও ব্যাকএন্ড ডেভেলপারদের সাথে টিমে কাজ করেছি।",
+          "ওয়েবসাইটের ইউজ্যাবিলিটি এবং ফ্রন্টএন্ড পারফরম্যান্স উন্নত করেছি।",
+        ],
+        technologiesHeading: "ব্যবহৃত প্রযুক্তিসমূহ",
+        technologies: [
+          { id: "react", name: "React.js" },
+          { id: "nextjs", name: "Next.js" },
+          { id: "typescript", name: "TypeScript" },
+          { id: "redux", name: "Redux" },
+          { id: "javascript", name: "JavaScript" },
+          { id: "tailwind", name: "Tailwind CSS" },
+          { id: "html5", name: "HTML5" },
+          { id: "css3", name: "CSS3" },
+        ],
+      },
     },
     education: {
       label: "শিক্ষাগত যোগ্যতা",
@@ -563,55 +612,61 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
     skills: {
       label: "দক্ষতা",
       heading: "যে প্রযুক্তিগুলো নিয়ে কাজ করি",
-      terminalTitle: "~/ovijit.dev — cat stack.json",
-      winterBadge: " · midnight_mode",
-      groups: [
+      subtitle:
+        "আধুনিক, স্কেলেবল এবং মানসম্মত ওয়েব অ্যাপ্লিকেশন তৈরিতে আমি যে প্রযুক্তি ও টুলস ব্যবহার করি।",
+      categories: [
         {
-          key: "core",
-          items: ["TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "SQL"],
-        },
-        {
-          key: "frontend",
+          id: "frontend",
+          title: "ফ্রন্টএন্ড ডেভেলপমেন্ট",
+          accent: "teal",
           items: [
-            "React 19",
-            "Next.js",
-            "Tailwind CSS",
-            "Framer Motion",
-            "Canvas 2D",
-            "SVG Animation",
+            { id: "react", name: "React" },
+            { id: "nextjs", name: "Next.js" },
+            { id: "typescript", name: "TypeScript" },
+            { id: "javascript", name: "JavaScript" },
+            { id: "tailwind", name: "Tailwind CSS" },
+            { id: "redux", name: "Redux" },
+            { id: "html5", name: "HTML5" },
+            { id: "css3", name: "CSS3" },
           ],
         },
         {
-          key: "backend",
+          id: "backend",
+          title: "ব্যাকএন্ড ডেভেলপমেন্ট",
+          accent: "emerald",
           items: [
-            "Node.js",
-            "REST APIs",
-            "PostgreSQL",
-            "Supabase",
-            "Prisma",
-            "MongoDB",
+            { id: "nodejs", name: "Node.js" },
+            { id: "express", name: "Express.js" },
+            { id: "restapi", name: "REST API" },
+            { id: "jwt", name: "JWT" },
+            { id: "zod", name: "Zod" },
+            { id: "firebase", name: "Firebase" },
           ],
         },
         {
-          key: "ui_ux",
+          id: "database",
+          title: "ডাটাবেস ও ORM",
+          accent: "sky",
           items: [
-            "Figma",
-            "Design Systems",
-            "Responsive Design",
-            "Accessibility (WCAG)",
-            "Micro-Interactions",
-            "Prototyping",
+            { id: "mongodb", name: "MongoDB" },
+            { id: "postgresql", name: "PostgreSQL" },
+            { id: "mongoose", name: "Mongoose" },
+            { id: "sql", name: "SQL" },
           ],
         },
         {
-          key: "workflow",
+          id: "tools",
+          title: "টুলস ও প্ল্যাটফর্ম",
+          accent: "cyan",
           items: [
-            "Git",
-            "GitHub Actions",
-            "Vercel",
-            "Core Web Vitals",
-            "SEO",
-            "Clean Architecture",
+            { id: "git", name: "Git" },
+            { id: "github", name: "GitHub" },
+            { id: "postman", name: "Postman" },
+            { id: "vscode", name: "VS Code" },
+            { id: "figma", name: "Figma" },
+            { id: "vercel", name: "Vercel" },
+            { id: "vite", name: "Vite" },
+            { id: "axios", name: "Axios" },
           ],
         },
       ],

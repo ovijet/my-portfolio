@@ -16,6 +16,7 @@ import { HireChip } from "@/components/home/HireChip";
 import { AboutSection } from "@/components/about/AboutSection";
 import { ExperienceSection } from "@/components/experience/ExperienceSection";
 import { SkillsSection } from "@/components/skills/SkillsSection";
+import { GitHubActivitySection } from "@/components/github/GitHubActivitySection";
 import { ProjectsSection } from "@/components/projects/ProjectsSection";
 import { BlogSection } from "@/components/blog/BlogSection";
 import { ContactSection } from "@/components/contact/ContactSection";
@@ -139,6 +140,7 @@ export function PortfolioShell() {
           education={portfolio.education}
         />
         <SkillsSection skills={portfolio.skills} />
+        <GitHubActivitySection locale={locale} />
         <ProjectsSection
           projects={portfolio.projects}
           onSelectBlog={() => handleSelectSection("blog")}

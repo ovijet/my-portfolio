@@ -28,7 +28,10 @@ const greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: "Ovijit Halder — Full Stack & MERN Stack Developer",
+  title: {
+    default: "Ovijit Halder — Full Stack & MERN Stack Developer",
+    template: "%s | Ovijit Halder",
+  },
   description:
     "Ovijit Halder — Full Stack & MERN Stack Developer building scalable end-to-end web applications with MongoDB, Express.js, React, Next.js, Node.js, and TypeScript.",
 };

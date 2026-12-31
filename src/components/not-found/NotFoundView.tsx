@@ -16,7 +16,7 @@ export function NotFoundView() {
   const theme = useSyncExternalStore(
     subscribeTheme,
     getThemeSnapshot,
-    getServerThemeSnapshot
+    getServerThemeSnapshot,
   );
 
   useEffect(() => {
@@ -135,7 +135,7 @@ export function NotFoundView() {
             <div className="relative rounded-3xl p-5 border bg-white border-slate-900/10 shadow-[0_20px_48px_-24px_rgba(15,23,42,0.18)] dark:bg-[#131c2e]/85 dark:border-slate-200/10 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_24px_56px_-26px_rgba(2,6,23,0.85)]">
               <div className="relative rounded-2xl overflow-hidden bg-[#0b111e] border border-teal-600/20 dark:border-teal-400/15 mb-4">
                 <Image
-                  src="/images/hero-avatar.jpg"
+                  src="/images/ovi.png"
                   alt="Ovijit Halder"
                   width={420}
                   height={420}
@@ -168,4 +168,3 @@ export function NotFoundView() {
     </div>
   );
 }
-

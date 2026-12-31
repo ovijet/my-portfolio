@@ -84,7 +84,7 @@ export function TimelineRail({
                 {entry.start}
               </strong>
               <span className="block mt-[3px] text-[13.5px] text-slate-500 dark:text-slate-400 max-md:inline max-md:ml-1.5">
-                to {entry.end}
+                {entry.end}
               </span>
             </p>
 

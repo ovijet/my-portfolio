@@ -239,11 +239,7 @@ export function ProjectsSection({
             }`}
           >
             {filteredItems.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onJumpToBlog={onSelectBlog}
-              />
+              <ProjectCard key={project.id} project={project} />
             ))}
           </ul>
 

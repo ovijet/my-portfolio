@@ -72,23 +72,18 @@ export interface SkillCategory {
   items: SkillItem[];
 }
 
-export type ProjectCategory = "all" | "mern" | "fullstack" | "backend";
+export type ProjectCategory = "all" | "fullstack" | "booking" | "ecommerce";
 
 export interface ProjectItem {
   id: string;
   category: Exclude<ProjectCategory, "all">;
   title: string;
   urlLabel: string;
-  href?: string;
+  liveUrl: string;
+  githubUrl: string;
+  image: string;
   description: string;
   tags: string[];
-  previewVariant:
-    | "analytics"
-    | "commerce"
-    | "auth"
-    | "lms"
-    | "realtime"
-    | "clinic";
   metricBadge: string;
 }
 
@@ -238,30 +233,30 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
       items: [
         {
           id: "edu-1",
-          start: "2021",
-          end: "2025",
-          title: "B.Sc. in Computer Science & Engineering",
-          org: "University of Engineering & Technology",
+          start: "Diploma",
+          end: "CSE",
+          title: "Diploma in Computer Science & Engineering (CSE)",
+          org: "Jessore Polytechnic Institute · Jessore, Bangladesh",
           summary:
-            "Focused on full-stack web engineering, database systems, RESTful API architecture, and software design — building end-to-end MERN & Next.js applications.",
+            "Focused on full-stack web engineering, programming fundamentals, database management systems, networking, and hands-on software development.",
           courses: [
-            "Full-Stack Web Engineering",
+            "Web Engineering",
             "Database Management Systems",
-            "Software Architecture",
-            "Algorithms & Data Structures",
+            "Data Structures & Algorithms",
+            "Object-Oriented Programming",
             "Computer Networks",
-            "REST API & Security",
+            "Software Development",
           ],
-          highlightTitle: "Capstone Project",
+          highlightTitle: "Full-Stack Project Focus",
           highlightBody:
-            "Built a full-stack MERN & Next.js collaborative SaaS workspace with Node.js, Express.js, MongoDB, JWT role-based auth, and real-time project analytics.",
+            "Built end-to-end MERN & Next.js web applications featuring RESTful APIs, MongoDB/Mongoose modeling, JWT authentication, and responsive UI systems.",
         },
         {
           id: "edu-2",
-          start: "2019",
-          end: "2021",
-          title: "Higher Secondary Certificate (Science)",
-          org: "Dhaka, Bangladesh",
+          start: "High School",
+          end: "SSC",
+          title: "Secondary School Certificate (SSC)",
+          org: "Noapara Govt. High School · Noapara, Jessore",
           plain: true,
         },
       ],
@@ -330,89 +325,71 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
     },
     projects: {
       label: "Projects",
-      heading: "Full-Stack & MERN Work",
+      heading: "Live Full-Stack Projects",
       intro:
-        "End-to-end web applications built with MongoDB, Express.js, React, Next.js, Node.js, and PostgreSQL — focused on clean REST APIs, secure authentication, and responsive UX.",
+        "Real, live deployed web applications built with Next.js, React, MongoDB, Better Auth, Stripe, and Tailwind CSS — click any project to explore the live deployment or inspect the GitHub source code.",
       filters: [
         { id: "all", label: "All" },
-        { id: "mern", label: "MERN Stack" },
-        { id: "fullstack", label: "Next.js Full Stack" },
-        { id: "backend", label: "Backend & APIs" },
+        { id: "fullstack", label: "Full Stack" },
+        { id: "booking", label: "Booking" },
+        { id: "ecommerce", label: "E-Commerce" },
       ],
       ofLabel: "of",
       moreLinkLabel: "Read Full-Stack engineering notes below",
       items: [
         {
-          id: "proj-shopsphere",
-          category: "mern",
-          title: "ShopSphere — Full-Stack MERN E-Commerce Platform",
-          urlLabel: "shopsphere.ovijit.dev",
-          href: "#blog",
-          description:
-            "Complete MERN e-commerce store with role-based admin dashboard, JWT cookie auth, Redux cart & wishlist, category filtering, order tracking, and MongoDB aggregation analytics.",
-          tags: ["MongoDB", "Express.js", "React", "Node.js", "Redux", "JWT"],
-          previewVariant: "commerce",
-          metricBadge: "MERN Store",
-        },
-        {
-          id: "proj-devpulse",
+          id: "proj-lesson-vault",
           category: "fullstack",
-          title: "DevPulse — Full-Stack SaaS Analytics & Admin Suite",
-          urlLabel: "devpulse.ovijit.dev",
-          href: "#blog",
+          title: "Lesson Vault — Real-World Wisdom & Life Lessons",
+          urlLabel: "lesson-vault-client-ten.vercel.app",
+          liveUrl: "https://lesson-vault-client-ten.vercel.app/",
+          githubUrl: "https://github.com/ovijet/lesson-vault-client",
+          image: "/images/projects/lesson-vault.jpg",
           description:
-            "Multi-tenant Next.js + Node.js analytics workspace backed by PostgreSQL with RESTful API endpoints, Zod request validation, live revenue charts, and team role permissions.",
-          tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Zod"],
-          previewVariant: "analytics",
+            "Full-stack platform where users create, store, explore, and share impactful real-world life lessons on career, personal growth, and leadership — featuring Better Auth, MongoDB, Stripe payments, Recharts analytics, and Framer Motion.",
+          tags: [
+            "Next.js",
+            "React",
+            "MongoDB",
+            "Better Auth",
+            "Stripe",
+            "HeroUI",
+            "Recharts",
+          ],
           metricBadge: "Full Stack",
         },
         {
-          id: "proj-taskforge",
-          category: "mern",
-          title: "TaskForge — Collaborative MERN Sprint & Kanban App",
-          urlLabel: "taskforge.ovijit.dev",
-          href: "#blog",
+          id: "proj-study-nook",
+          category: "booking",
+          title: "StudyNook — Quiet & Private Study Room Booking",
+          urlLabel: "a9-study-nook.vercel.app",
+          liveUrl: "https://a9-study-nook.vercel.app/",
+          githubUrl: "https://github.com/ovijet/A9-studyNook-",
+          image: "/images/projects/study-nook.jpg",
           description:
-            "Team project management app built with MongoDB, Mongoose, Express, and React featuring drag-and-drop boards, sprint filters, activity logs, and protected REST routes.",
-          tags: ["MongoDB", "Mongoose", "Express.js", "React", "Node.js"],
-          previewVariant: "realtime",
-          metricBadge: "MERN App",
+            "Full-stack study room and workspace reservation platform for browsing and booking private, quiet rooms for online classes, exams, meetings, and focused learning — powered by Next.js, MongoDB, Better Auth, and HeroUI.",
+          tags: [
+            "Next.js",
+            "React",
+            "MongoDB",
+            "Better Auth",
+            "HeroUI",
+            "Framer Motion",
+          ],
+          metricBadge: "Full Stack",
         },
         {
-          id: "proj-authshield",
-          category: "backend",
-          title: "AuthShield — Production Express JWT & RBAC API Starter",
-          urlLabel: "github.com/ovijit/auth-shield-api",
-          href: "#blog",
+          id: "proj-pethaven",
+          category: "ecommerce",
+          title: "EverythingPet (PetHaven Connect) — Online Pet Store",
+          urlLabel: "pethaven-connect.vercel.app",
+          liveUrl: "https://pethaven-connect.vercel.app/",
+          githubUrl: "https://github.com/ovijet/pet",
+          image: "/images/projects/pethaven.jpg",
           description:
-            "Modular Node.js & Express backend architecture featuring Access/Refresh token rotation, bcrypt password hashing, Zod schema validation, rate limiting, and Postman collection.",
-          tags: ["Node.js", "Express.js", "JWT", "Zod", "MongoDB", "Postman"],
-          previewVariant: "auth",
-          metricBadge: "REST API",
-        },
-        {
-          id: "proj-learnflow",
-          category: "fullstack",
-          title: "LearnFlow — Full-Stack LMS & Course Platform",
-          urlLabel: "learnflow.ovijit.dev",
-          href: "#blog",
-          description:
-            "Learning management platform with instructor course builder, student enrollment flow, lesson progress tracking, and a Node.js + MongoDB REST backend.",
-          tags: ["Next.js", "TypeScript", "Express.js", "MongoDB", "Tailwind CSS"],
-          previewVariant: "lms",
-          metricBadge: "LMS Platform",
-        },
-        {
-          id: "proj-medibook",
-          category: "mern",
-          title: "MediBook — Clinic & Doctor Appointment Portal",
-          urlLabel: "medibook.ovijit.dev",
-          href: "#blog",
-          description:
-            "MERN healthcare booking system with doctor slot availability, patient/admin dashboards, Axios API layer, Firebase auth integration, and instant appointment confirmations.",
-          tags: ["React", "Node.js", "Express.js", "MongoDB", "Axios", "Firebase"],
-          previewVariant: "clinic",
-          metricBadge: "MERN Portal",
+            "Purpose-driven online pet store & care hub for dogs, cats, reptiles, birds, fish, and small pets — designed with clean category browsing, responsive storefront UX, and a mission to support animal welfare.",
+          tags: ["Next.js", "React", "Tailwind CSS", "Lucide Icons", "Vercel"],
+          metricBadge: "Live Store",
         },
       ],
     },
@@ -587,29 +564,29 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
       items: [
         {
           id: "edu-1",
-          start: "২০২১",
-          end: "২০২৫",
-          title: "বি.এসসি. ইন কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং",
-          org: "ইঞ্জিনিয়ারিং অ্যান্ড টেকনোলজি বিশ্ববিদ্যালয়",
+          start: "ডিপ্লোমা",
+          end: "CSE",
+          title: "ডিপ্লোমা ইন কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং (CSE)",
+          org: "যশোর পলিটেকনিক ইনস্টিটিউট · যশোর, বাংলাদেশ",
           summary:
-            "ফুল-স্ট্যাক ওয়েব ইঞ্জিনিয়ারিং, ডাটাবেস সিস্টেম, REST API আর্কিটেকচার এবং সফটওয়্যার ডিজাইনের উপর বিশেষ ফোকাস।",
+            "ওয়েব ইঞ্জিনিয়ারিং, প্রোগ্রামিং, ডাটাবেস ম্যানেজমেন্ট সিস্টেম, নেটওয়ার্কিং এবং বাস্তব সফটওয়্যার ডেভেলপমেন্টের উপর বিশেষ ফোকাস।",
           courses: [
-            "ফুল-স্ট্যাক ওয়েব ইঞ্জিনিয়ারিং",
+            "ওয়েব ইঞ্জিনিয়ারিং",
             "ডাটাবেস ম্যানেজমেন্ট সিস্টেম",
-            "সফটওয়্যার আর্কিটেকচার",
-            "অ্যালগরিদম ও ডাটা স্ট্রাকচার",
+            "ডাটা স্ট্রাকচার ও অ্যালগরিদম",
+            "অবজেক্ট-ওরিয়েন্টেড প্রোগ্রামিং",
             "কম্পিউটার নেটওয়ার্কস",
           ],
-          highlightTitle: "ক্যাপস্টোন প্রজেক্ট",
+          highlightTitle: "ফুল-স্ট্যাক প্রজেক্ট ফোকাস",
           highlightBody:
-            "Node.js, Express.js, MongoDB, JWT অথেনটিকেশন এবং Next.js ব্যবহার করে ফুল-স্ট্যাক কোলাবোরেটিভ SaaS ওয়ার্কস্পেস তৈরি।",
+            "REST API, MongoDB/Mongoose, JWT অথেনটিকেশন এবং আধুনিক React/Next.js ইন্টারফেসসহ সম্পূর্ণ MERN ওয়েব অ্যাপ্লিকেশন ডেভেলপমেন্ট।",
         },
         {
           id: "edu-2",
-          start: "২০১৯",
-          end: "২০২১",
-          title: "উচ্চ মাধ্যমিক সার্টিফিকেট (বিজ্ঞান)",
-          org: "ঢাকা, বাংলাদেশ",
+          start: "হাই স্কুল",
+          end: "SSC",
+          title: "মাধ্যমিক স্কুল সার্টিফিকেট (SSC)",
+          org: "নওয়াপাড়া সরকারি উচ্চ বিদ্যালয় · নওয়াপাড়া, যশোর",
           plain: true,
         },
       ],
@@ -678,89 +655,71 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
     },
     projects: {
       label: "প্রজেক্ট",
-      heading: "ফুল-স্ট্যাক ও MERN প্রজেক্টস",
+      heading: "লাইভ ফুল-স্ট্যাক প্রজেক্টস",
       intro:
-        "MongoDB, Express.js, React, Next.js, Node.js এবং PostgreSQL দিয়ে তৈরি আমার নির্বাচিত ফুল-স্ট্যাক ওয়েব অ্যাপ্লিকেশন ও REST API প্রজেক্টসমূহ।",
+        "Next.js, React, MongoDB, Better Auth, Stripe ও Tailwind CSS দিয়ে তৈরি আমার লাইভ ডিপ্লয়েড ওয়েব অ্যাপ্লিকেশনসমূহ — যেকোনো প্রজেক্টে ক্লিক করে লাইভ ডেমো ও GitHub কোড দেখুন।",
       filters: [
         { id: "all", label: "সবগুলো" },
-        { id: "mern", label: "MERN স্ট্যাক" },
-        { id: "fullstack", label: "Next.js ফুল স্ট্যাক" },
-        { id: "backend", label: "ব্যাকএন্ড ও API" },
+        { id: "fullstack", label: "ফুল স্ট্যাক" },
+        { id: "booking", label: "বুকিং" },
+        { id: "ecommerce", label: "ই-কমার্স" },
       ],
       ofLabel: "এর মধ্যে",
       moreLinkLabel: "নিচে ফুল-স্ট্যাক ইঞ্জিনিয়ারিং নোটস পড়ুন",
       items: [
         {
-          id: "proj-shopsphere",
-          category: "mern",
-          title: "ShopSphere — ফুল-স্ট্যাক MERN ই-কমার্স প্ল্যাটফর্ম",
-          urlLabel: "shopsphere.ovijit.dev",
-          href: "#blog",
-          description:
-            "অ্যাডমিন ড্যাশবোর্ড, JWT কুকি অথেনটিকেশন, Redux কার্ট, ক্যাটাগরি ফিল্টারিং এবং MongoDB অ্যাগ্রিগেশন অ্যানালিটিক্সসহ সম্পূর্ণ MERN ই-কমার্স স্টোর।",
-          tags: ["MongoDB", "Express.js", "React", "Node.js", "Redux", "JWT"],
-          previewVariant: "commerce",
-          metricBadge: "MERN Store",
-        },
-        {
-          id: "proj-devpulse",
+          id: "proj-lesson-vault",
           category: "fullstack",
-          title: "DevPulse — ফুল-স্ট্যাক SaaS অ্যানালিটিক্স ড্যাশবোর্ড",
-          urlLabel: "devpulse.ovijit.dev",
-          href: "#blog",
+          title: "Lesson Vault — রিয়েল-ওয়ার্ল্ড লাইফ লেসনস প্ল্যাটফর্ম",
+          urlLabel: "lesson-vault-client-ten.vercel.app",
+          liveUrl: "https://lesson-vault-client-ten.vercel.app/",
+          githubUrl: "https://github.com/ovijet/lesson-vault-client",
+          image: "/images/projects/lesson-vault.jpg",
           description:
-            "Next.js, Node.js ও PostgreSQL ভিত্তিক মাল্টি-টেন্যান্ট অ্যানালিটিক্স প্ল্যাটফর্ম — Zod ভ্যালিডেশন, লাইভ চার্ট এবং রোল-বেসড অ্যাক্সেস কন্ট্রোলসহ।",
-          tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Zod"],
-          previewVariant: "analytics",
+            "ফুল-স্ট্যাক ওয়েব অ্যাপ্লিকেশন যেখানে ইউজাররা ক্যারিয়ার, পার্সোনাল গ্রোথ ও লিডারশিপ বিষয়ে জীবনের বাস্তব অভিজ্ঞতা তৈরি, সংরক্ষণ ও শেয়ার করতে পারেন — Better Auth, MongoDB, Stripe ও Recharts-সহ।",
+          tags: [
+            "Next.js",
+            "React",
+            "MongoDB",
+            "Better Auth",
+            "Stripe",
+            "HeroUI",
+            "Recharts",
+          ],
           metricBadge: "Full Stack",
         },
         {
-          id: "proj-taskforge",
-          category: "mern",
-          title: "TaskForge — MERN কোলাবোরেটিভ স্প্রিন্ট ও কানবান অ্যাপ",
-          urlLabel: "taskforge.ovijit.dev",
-          href: "#blog",
+          id: "proj-study-nook",
+          category: "booking",
+          title: "StudyNook — প্রাইভেট স্টাডি রুম বুকিং প্ল্যাটফর্ম",
+          urlLabel: "a9-study-nook.vercel.app",
+          liveUrl: "https://a9-study-nook.vercel.app/",
+          githubUrl: "https://github.com/ovijet/A9-studyNook-",
+          image: "/images/projects/study-nook.jpg",
           description:
-            "MongoDB, Mongoose, Express এবং React দিয়ে তৈরি টিম প্রজেক্ট ম্যানেজার — ড্র্যাগ-অ্যান্ড-ড্রপ বোর্ড, স্প্রিন্ট ফিল্টার ও অ্যাক্টিভিটি লগসহ।",
-          tags: ["MongoDB", "Mongoose", "Express.js", "React", "Node.js"],
-          previewVariant: "realtime",
-          metricBadge: "MERN App",
+            "অনলাইন ক্লাস, পরীক্ষা, মিটিং এবং মনোযোগী পড়াশোনার জন্য শান্ত ও প্রাইভেট স্টাডি রুম ব্রাউজ ও রিজার্ভ করার ফুল-স্ট্যাক বুকিং প্ল্যাটফর্ম — Next.js, MongoDB ও Better Auth দিয়ে তৈরি।",
+          tags: [
+            "Next.js",
+            "React",
+            "MongoDB",
+            "Better Auth",
+            "HeroUI",
+            "Framer Motion",
+          ],
+          metricBadge: "Full Stack",
         },
         {
-          id: "proj-authshield",
-          category: "backend",
-          title: "AuthShield — প্রোডাকশন Express JWT ও RBAC API স্টার্টার",
-          urlLabel: "github.com/ovijit/auth-shield-api",
-          href: "#blog",
+          id: "proj-pethaven",
+          category: "ecommerce",
+          title: "EverythingPet (PetHaven Connect) — অনলাইন পেট স্টোর",
+          urlLabel: "pethaven-connect.vercel.app",
+          liveUrl: "https://pethaven-connect.vercel.app/",
+          githubUrl: "https://github.com/ovijet/pet",
+          image: "/images/projects/pethaven.jpg",
           description:
-            "অ্যাক্সেস/রিফ্রেশ টোকেন রোটেশন, bcrypt হ্যাশিং, Zod স্কিমা ভ্যালিডেশন এবং রেট লিমিটিংসহ মডুলার Node.js ও Express ব্যাকএন্ড আর্কিটেকচার।",
-          tags: ["Node.js", "Express.js", "JWT", "Zod", "MongoDB", "Postman"],
-          previewVariant: "auth",
-          metricBadge: "REST API",
-        },
-        {
-          id: "proj-learnflow",
-          category: "fullstack",
-          title: "LearnFlow — ফুল-স্ট্যাক LMS ও কোর্স প্ল্যাটফর্ম",
-          urlLabel: "learnflow.ovijit.dev",
-          href: "#blog",
-          description:
-            "ইন্সট্রাক্টর কোর্স বিল্ডার, স্টুডেন্ট এনরোলমেন্ট, লেসন প্রগ্রেস ট্র্যাকিং এবং Node.js + MongoDB REST ব্যাকএন্ডসমৃদ্ধ লার্নিং প্ল্যাটফর্ম।",
-          tags: ["Next.js", "TypeScript", "Express.js", "MongoDB", "Tailwind CSS"],
-          previewVariant: "lms",
-          metricBadge: "LMS Platform",
-        },
-        {
-          id: "proj-medibook",
-          category: "mern",
-          title: "MediBook — ক্লিনিক ও ডক্টর অ্যাপয়েন্টমেন্ট পোর্টাল",
-          urlLabel: "medibook.ovijit.dev",
-          href: "#blog",
-          description:
-            "ডক্টর স্লট বুকিং, পেশেন্ট ও অ্যাডমিন ড্যাশবোর্ড, Axios API লেয়ার এবং Firebase অথেনটিকেশনসহ সম্পূর্ণ MERN হেলথকেয়ার পোর্টাল।",
-          tags: ["React", "Node.js", "Express.js", "MongoDB", "Axios", "Firebase"],
-          previewVariant: "clinic",
-          metricBadge: "MERN Portal",
+            "পোষা প্রাণীদের জন্য আধুনিক অনলাইন স্টোর ও কেয়ার হাব — ক্যাটাগরি ব্রাউজিং, রেসপন্সিভ স্টোরফ্রন্ট UI এবং অ্যানিম্যাল ওয়েলফেয়ার সাপোর্ট মিশন নিয়ে তৈরি।",
+          tags: ["Next.js", "React", "Tailwind CSS", "Lucide Icons", "Vercel"],
+          metricBadge: "Live Store",
         },
       ],
     },

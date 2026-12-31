@@ -59,15 +59,13 @@ export function TimelineRail({
 
   return (
     <div ref={railRef} className="relative grid gap-3.5 max-w-[1000px] mt-9">
-      {/* Background rail track */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-[169px] max-md:left-[6px] top-[26px] bottom-[26px] w-[2px] rounded-full bg-slate-300 dark:bg-[#2a3752]"
+        className="pointer-events-none absolute left-[169px] max-md:left-[6px] top-[26px] bottom-[26px] w-[2px] rounded-full bg-slate-300 dark:bg-white/15"
       />
-      {/* Active scroll-filled gradient rail */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-[169px] max-md:left-[6px] top-[26px] w-[2px] rounded-full bg-gradient-to-b from-teal-600 to-sky-600 dark:from-[#2dd4bf] dark:to-[#38bdf8]"
+        className="pointer-events-none absolute left-[169px] max-md:left-[6px] top-[26px] w-[2px] rounded-full bg-gradient-to-b from-brand to-brand-2"
         style={{ height: `calc((100% - 52px) * ${progress.toFixed(3)})` }}
       />
 
@@ -90,10 +88,10 @@ export function TimelineRail({
 
             <span
               aria-hidden="true"
-              className={`relative z-[1] w-3.5 h-3.5 mt-6 ml-[7px] max-md:col-start-1 max-md:row-start-1 max-md:row-span-2 max-md:mt-1 max-md:ml-0 rounded-full ring-[5px] ring-[#f6f9fc] dark:ring-[#0b111e] transition-all duration-300 ${
+              className={`relative z-[1] w-3.5 h-3.5 mt-6 ml-[7px] max-md:col-start-1 max-md:row-start-1 max-md:row-span-2 max-md:mt-1 max-md:ml-0 rounded-full ring-[5px] ring-page transition-all duration-300 ${
                 isOn
-                  ? "bg-teal-600 dark:bg-[#2dd4bf] scale-125 shadow-[0_0_14px_rgba(13,148,136,0.5)] dark:shadow-[0_0_14px_rgba(45,212,191,0.55)]"
-                  : "bg-slate-300 dark:bg-[#2a3752]"
+                  ? "bg-brand scale-125 shadow-sm"
+                  : "bg-slate-300 dark:bg-white/20"
               }`}
             />
 

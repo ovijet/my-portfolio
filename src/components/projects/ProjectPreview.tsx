@@ -25,7 +25,7 @@ export function ProjectPreview({ src, alt, badge }: ProjectPreviewProps) {
       />
 
       {/* Floating badge overlay */}
-      <div className="pointer-events-none absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold backdrop-blur-md bg-[#0b111e]/80 text-[#5eead4] border border-teal-400/35 shadow-sm">
+      <div className="pointer-events-none absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold backdrop-blur-md bg-page/85 text-brand-strong border border-brand/35 shadow-sm">
         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
         {badge}
       </div>

@@ -6,19 +6,13 @@ import { SocialIcon } from "@/components/icons/Icons";
 
 interface FooterProps {
   name: string;
-  initials: string;
   footer: PortfolioData["footer"];
   onSelectSection: (id: string) => void;
 }
 
-export function Footer({
-  name,
-  initials,
-  footer,
-  onSelectSection,
-}: FooterProps) {
+export function Footer({ name, footer, onSelectSection }: FooterProps) {
   return (
-    <footer className="relative z-10 bg-[#edf3f8] dark:bg-[#0f1729] border-t border-slate-900/10 dark:border-teal-300/15">
+    <footer className="relative z-10 bg-page-alt border-t border-slate-900/10 dark:border-brand/15 transition-colors duration-300">
       <div className="w-full max-w-[1200px] mx-auto px-[clamp(20px,4vw,72px)] pt-7 pb-[22px]">
         <div className="grid grid-cols-[1fr_auto_1fr] max-md:grid-cols-1 items-center gap-4">
           <a
@@ -42,16 +36,16 @@ export function Footer({
                 width="42"
                 height="42"
                 rx="12"
-                className="fill-white stroke-teal-600/40 dark:fill-[#131c2e] dark:stroke-teal-400/40"
+                className="fill-card stroke-brand/45"
                 strokeWidth="1.5"
               />
               <text
                 x="22"
                 y="27"
                 textAnchor="middle"
-                className="fill-teal-600 dark:fill-[#2dd4bf] font-display text-[16px] font-extrabold tracking-[-0.04em]"
+                className="fill-brand font-display text-[16px] font-extrabold tracking-[-0.04em]"
               >
-                {initials}
+                OH
               </text>
             </svg>
             <span>{name}</span>
@@ -71,7 +65,7 @@ export function Footer({
                     rel={isExternal ? "noopener noreferrer" : undefined}
                     aria-label={item.label}
                     title={item.label}
-                    className="flex items-center justify-center w-[42px] h-[42px] rounded-full border border-transparent text-slate-600 hover:text-teal-700 hover:border-teal-600/35 hover:bg-teal-600/10 hover:-translate-y-0.5 dark:text-slate-300/75 dark:hover:text-[#5eead4] dark:hover:border-teal-400/35 dark:hover:bg-[#2dd4bf]/10 transition-all duration-200 no-underline"
+                    className="flex items-center justify-center w-[42px] h-[42px] rounded-full border border-transparent text-slate-600 hover:text-brand-strong hover:border-brand/35 hover:bg-brand/10 hover:-translate-y-0.5 dark:text-slate-300/75 transition-all duration-200 no-underline"
                   >
                     <SocialIcon id={item.id} className="w-5 h-5" />
                     <span className="sr-only">{item.label}</span>
@@ -90,7 +84,7 @@ export function Footer({
                   e.preventDefault();
                   onSelectSection(link.href.replace(/^#/, ""));
                 }}
-                className="no-underline text-slate-600 hover:text-teal-700 dark:text-slate-300/75 dark:hover:text-[#5eead4] transition-colors"
+                className="no-underline text-slate-600 hover:text-brand-strong dark:text-slate-300/75 transition-colors"
               >
                 {link.label}
               </a>

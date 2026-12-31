@@ -1,7 +1,134 @@
 @import "tailwindcss";
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* =========================================================
+   Multi-Palette Theme Tokens (Light + Dark × 5 Palettes)
+   ========================================================= */
+:root,
+html[data-palette="glacier"] {
+  --surface-page: #f6f9fc;
+  --surface-alt: #edf3f8;
+  --surface-card: #ffffff;
+  --surface-elevated: #e9f1f7;
+  --brand: #0d9488;
+  --brand-strong: #0f766e;
+  --brand-2: #0284c7;
+  --brand-ink: #ffffff;
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"][data-palette="glacier"] {
+  --surface-page: #0b111e;
+  --surface-alt: #0f1729;
+  --surface-card: #131c2e;
+  --surface-elevated: #1b263d;
+  --brand: #2dd4bf;
+  --brand-strong: #5eead4;
+  --brand-2: #38bdf8;
+  --brand-ink: #042f2e;
+}
+
+/* Iris (Violet / Indigo) */
+html[data-palette="iris"] {
+  --surface-page: #f7f6fd;
+  --surface-alt: #efedfa;
+  --surface-card: #ffffff;
+  --surface-elevated: #e8e5f8;
+  --brand: #7c3aed;
+  --brand-strong: #6d28d9;
+  --brand-2: #6366f1;
+  --brand-ink: #ffffff;
+}
+
+html[data-theme="dark"][data-palette="iris"] {
+  --surface-page: #0c0a1d;
+  --surface-alt: #120f29;
+  --surface-card: #181436;
+  --surface-elevated: #221d4a;
+  --brand: #a78bfa;
+  --brand-strong: #c4b5fd;
+  --brand-2: #818cf8;
+  --brand-ink: #1e103d;
+}
+
+/* Ember (Amber / Warm Orange) */
+html[data-palette="ember"] {
+  --surface-page: #fdfaf6;
+  --surface-alt: #f7f0e6;
+  --surface-card: #ffffff;
+  --surface-elevated: #f2e8d9;
+  --brand: #d97706;
+  --brand-strong: #b45309;
+  --brand-2: #ea580c;
+  --brand-ink: #ffffff;
+}
+
+html[data-theme="dark"][data-palette="ember"] {
+  --surface-page: #140e0a;
+  --surface-alt: #1c140e;
+  --surface-card: #241a13;
+  --surface-elevated: #302219;
+  --brand: #fbbf24;
+  --brand-strong: #fcd34d;
+  --brand-2: #fb923c;
+  --brand-ink: #291602;
+}
+
+/* Verdant (Emerald / Mint) */
+html[data-palette="verdant"] {
+  --surface-page: #f5fbf8;
+  --surface-alt: #eaf5ef;
+  --surface-card: #ffffff;
+  --surface-elevated: #e1f0e8;
+  --brand: #059669;
+  --brand-strong: #047857;
+  --brand-2: #10b981;
+  --brand-ink: #ffffff;
+}
+
+html[data-theme="dark"][data-palette="verdant"] {
+  --surface-page: #071410;
+  --surface-alt: #0b1c17;
+  --surface-card: #10261f;
+  --surface-elevated: #17352b;
+  --brand: #34d399;
+  --brand-strong: #6ee7b7;
+  --brand-2: #10b981;
+  --brand-ink: #022c22;
+}
+
+/* Magenta (Rose / Crimson) */
+html[data-palette="magenta"] {
+  --surface-page: #fdf6f9;
+  --surface-alt: #f8ebf1;
+  --surface-card: #ffffff;
+  --surface-elevated: #f3dfe9;
+  --brand: #db2777;
+  --brand-strong: #be185d;
+  --brand-2: #e11d48;
+  --brand-ink: #ffffff;
+}
+
+html[data-theme="dark"][data-palette="magenta"] {
+  --surface-page: #14070e;
+  --surface-alt: #1c0a14;
+  --surface-card: #260f1c;
+  --surface-elevated: #341527;
+  --brand: #f472b6;
+  --brand-strong: #f9a8d4;
+  --brand-2: #fb7185;
+  --brand-ink: #3b0720;
+}
+
 @theme inline {
+  --color-page: var(--surface-page);
+  --color-page-alt: var(--surface-alt);
+  --color-card: var(--surface-card);
+  --color-elevated: var(--surface-elevated);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-2: var(--brand-2);
+  --color-brand-ink: var(--brand-ink);
   --font-display: var(--font-display), var(--font-body), system-ui, sans-serif;
   --font-sans: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto,
     Arial, sans-serif;

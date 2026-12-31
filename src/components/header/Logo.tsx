@@ -2,11 +2,11 @@
 
 interface LogoProps {
   name: string;
-  initials: string;
+  initials?: string;
   onSelectHome?: () => void;
 }
 
-export function Logo({ name, initials, onSelectHome }: LogoProps) {
+export function Logo({ name, initials = "OH", onSelectHome }: LogoProps) {
   return (
     <a
       href="#home"
@@ -17,7 +17,7 @@ export function Logo({ name, initials, onSelectHome }: LogoProps) {
           onSelectHome();
         }
       }}
-      className="relative inline-flex items-center justify-center w-11 h-11 no-underline max-[900px]:absolute max-[900px]:top-1/2 max-[900px]:left-1/2 max-[900px]:-translate-x-1/2 max-[900px]:-translate-y-1/2 focus-visible:outline-2 focus-visible:outline-teal-500 focus-visible:outline-offset-2 rounded-xl"
+      className="relative inline-flex items-center justify-center w-11 h-11 no-underline max-[900px]:absolute max-[900px]:top-1/2 max-[900px]:left-1/2 max-[900px]:-translate-x-1/2 max-[900px]:-translate-y-1/2 focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 rounded-xl"
     >
       <svg
         width="44"
@@ -32,20 +32,20 @@ export function Logo({ name, initials, onSelectHome }: LogoProps) {
           width="42"
           height="42"
           rx="12"
-          className="fill-white stroke-teal-600/40 dark:fill-[#131c2e] dark:stroke-teal-400/40 transition-colors"
-          strokeWidth="1.25"
+          className="fill-card stroke-brand/45 transition-colors duration-300"
+          strokeWidth="1.35"
         />
         <text
           x="22"
           y="27"
           textAnchor="middle"
-          className="fill-teal-600 dark:fill-[#2dd4bf] font-display text-[16px] font-extrabold tracking-[-0.04em]"
+          className="fill-brand font-display text-[16px] font-extrabold tracking-[-0.04em] transition-colors duration-300"
         >
           {initials}
         </text>
       </svg>
 
-      {/* Festive twinkling string lights wrapped around the logo */}
+      {/* Festive twinkling string lights wrapped around the OH logo */}
       <svg
         className="absolute -inset-[7px] w-[calc(100%+14px)] h-[calc(100%+14px)] pointer-events-none overflow-visible z-[2]"
         viewBox="0 0 60 60"
@@ -77,9 +77,9 @@ export function Logo({ name, initials, onSelectHome }: LogoProps) {
           <circle cx="43" cy="9.8" r="1.75" fill="#fcd34d" />
         </g>
         <g className="animate-[logo-twinkle_2.6s_ease-in-out_1.95s_infinite] motion-reduce:animate-none">
-          <circle className="opacity-35 blur-[2px]" cx="52" cy="21" r="4.2" fill="#818cf8" />
+          <circle className="opacity-35 blur-[2px]" cx="52" cy="21" r="4.2" fill="#f472b6" />
           <rect x="50.8" y="18.5" width="2.4" height="1.7" rx="0.5" fill="#1e293b" />
-          <circle cx="52" cy="21.3" r="1.75" fill="#a5b4fc" />
+          <circle cx="52" cy="21.3" r="1.75" fill="#f9a8d4" />
         </g>
         <g className="animate-[logo-twinkle_2.6s_ease-in-out_infinite] motion-reduce:animate-none">
           <circle className="opacity-35 blur-[2px]" cx="43" cy="33" r="4.2" fill="#2dd4bf" />
@@ -97,9 +97,9 @@ export function Logo({ name, initials, onSelectHome }: LogoProps) {
           <circle cx="15" cy="40.3" r="1.75" fill="#fcd34d" />
         </g>
         <g className="animate-[logo-twinkle_2.6s_ease-in-out_1.95s_infinite] motion-reduce:animate-none">
-          <circle className="opacity-35 blur-[2px]" cx="14" cy="51" r="4.2" fill="#818cf8" />
+          <circle className="opacity-35 blur-[2px]" cx="14" cy="51" r="4.2" fill="#f472b6" />
           <rect x="12.8" y="48.5" width="2.4" height="1.7" rx="0.5" fill="#1e293b" />
-          <circle cx="14" cy="51.3" r="1.75" fill="#a5b4fc" />
+          <circle cx="14" cy="51.3" r="1.75" fill="#f9a8d4" />
         </g>
       </svg>
 

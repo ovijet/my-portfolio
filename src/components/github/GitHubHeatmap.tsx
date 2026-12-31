@@ -159,7 +159,7 @@ export function GitHubHeatmap({
                       onMouseEnter={() => setHovered(day)}
                       onFocus={() => setHovered(day)}
                       aria-label={`${day.count} contributions on ${formatDate(day.date)}`}
-                      className={`w-[13px] h-[13px] rounded-[3px] p-0 border-0 cursor-pointer transition-transform duration-150 hover:scale-125 hover:ring-1 hover:ring-teal-500 dark:hover:ring-[#5eead4] ${
+                      className={`w-[13px] h-[13px] rounded-[3px] p-0 border-0 cursor-pointer transition-transform duration-150 hover:scale-125 hover:ring-1 hover:ring-brand ${
                         LEVEL_STYLES[day.level]
                       }`}
                     />
@@ -176,7 +176,7 @@ export function GitHubHeatmap({
         <p className="m-0 font-medium tabular-nums">
           {hovered ? (
             <span>
-              <strong className="text-teal-700 dark:text-[#5eead4]">
+              <strong className="text-brand-strong">
                 {hovered.count}{" "}
                 {hovered.count === 1 ? "contribution" : "contributions"}
               </strong>{" "}

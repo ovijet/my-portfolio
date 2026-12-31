@@ -48,7 +48,7 @@ export function BackToTop({ label }: BackToTopProps) {
       type="button"
       aria-label={label}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`group fixed z-[95] right-4 bottom-4 sm:right-5 sm:bottom-5 flex items-center justify-center w-[46px] h-[46px] sm:w-[50px] sm:h-[50px] rounded-full cursor-pointer border backdrop-blur-xl transition-all duration-300 bg-white/85 border-slate-900/12 text-slate-900 shadow-[0_14px_32px_-14px_rgba(15,23,42,0.22)] hover:bg-teal-600 hover:text-white dark:bg-[#131c2e]/80 dark:border-teal-300/20 dark:text-slate-100 dark:shadow-[0_10px_24px_-10px_rgba(2,6,23,0.78)] dark:hover:bg-[#2dd4bf] dark:hover:text-[#042f2e] active:scale-95 ${
+      className={`group fixed z-[95] right-4 bottom-4 sm:right-5 sm:bottom-5 flex items-center justify-center w-[46px] h-[46px] sm:w-[50px] sm:h-[50px] rounded-full cursor-pointer border backdrop-blur-xl transition-all duration-300 bg-card/85 border-slate-900/12 text-slate-900 shadow-lg hover:bg-brand hover:text-brand-ink dark:border-brand/25 dark:text-slate-100 active:scale-95 ${
         visible
           ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
           : "opacity-0 translate-y-4 scale-75 pointer-events-none"
@@ -76,7 +76,7 @@ export function BackToTop({ label }: BackToTopProps) {
           strokeLinecap="round"
           strokeDasharray="131.95"
           strokeDashoffset={dashOffset}
-          className="stroke-teal-600 group-hover:stroke-white dark:stroke-[#2dd4bf] dark:group-hover:stroke-[#042f2e] transition-colors"
+          className="stroke-brand group-hover:stroke-brand-ink transition-colors"
         />
       </svg>
       <ArrowUpIcon className="relative w-[18px] h-[18px]" />

@@ -33,13 +33,13 @@ export function Toast({ toast, onDismiss }: ToastProps) {
     >
       <div
         key={toast.id}
-        className="pointer-events-auto relative grid grid-cols-[auto_1fr_auto] items-center gap-3 pt-3.5 pr-3.5 pb-[18px] pl-4 rounded-2xl overflow-hidden backdrop-blur-xl animate-[modal-pop_0.25s_ease-out_both] bg-white/95 text-slate-900 border border-teal-600/30 shadow-[0_18px_42px_rgba(15,23,42,0.16)] dark:bg-[#131c2e]/95 dark:text-slate-100 dark:border-teal-400/35 dark:shadow-[0_22px_48px_rgba(2,6,23,0.65)]"
+        className="pointer-events-auto relative grid grid-cols-[auto_1fr_auto] items-center gap-3 pt-3.5 pr-3.5 pb-[18px] pl-4 rounded-2xl overflow-hidden backdrop-blur-xl animate-[modal-pop_0.25s_ease-out_both] bg-card/95 text-slate-900 border border-brand/35 shadow-xl dark:text-slate-100"
       >
         <span
           className={`w-6 h-6 rounded-full grid place-items-center shrink-0 ${
             isError
               ? "bg-red-400 text-red-950"
-              : "bg-teal-600 text-white dark:bg-[#2dd4bf] dark:text-[#042f2e]"
+              : "bg-brand text-brand-ink"
           }`}
         >
           {isError ? (
@@ -65,7 +65,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
         <span
           aria-hidden="true"
           className={`absolute left-3.5 right-3.5 bottom-1.5 h-[3px] rounded-full origin-left animate-[toast-shrink_3.6s_linear_forwards] ${
-            isError ? "bg-red-400" : "bg-teal-600 dark:bg-[#2dd4bf]"
+            isError ? "bg-red-400" : "bg-brand"
           }`}
         />
       </div>

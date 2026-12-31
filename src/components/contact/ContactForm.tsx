@@ -47,11 +47,11 @@ export function ContactForm({ contact, onToast }: ContactFormProps) {
       <div
         role="status"
         aria-live="polite"
-        className="flex flex-col items-start p-[clamp(22px,3vw,36px)] rounded-2xl border bg-white text-slate-900 border-slate-900/10 shadow-[0_20px_44px_-20px_rgba(15,23,42,0.24)] dark:bg-[#0b111e] dark:text-slate-100 dark:border-white/8 dark:shadow-[0_24px_48px_-20px_rgba(2,6,23,0.6)] animate-[modal-pop_0.3s_ease-out_both]"
+        className="flex flex-col items-start p-[clamp(22px,3vw,36px)] rounded-2xl border bg-card text-slate-900 border-slate-900/10 shadow-xl dark:bg-page dark:text-slate-100 dark:border-white/8 animate-[modal-pop_0.3s_ease-out_both]"
       >
         <div
           aria-hidden="true"
-          className="inline-flex items-center justify-center w-[52px] h-[52px] mb-[18px] rounded-full border bg-teal-600/10 border-teal-600/35 text-teal-700 dark:bg-[#2dd4bf]/10 dark:border-teal-400/35 dark:text-[#5eead4]"
+          className="inline-flex items-center justify-center w-[52px] h-[52px] mb-[18px] rounded-full border bg-brand/10 border-brand/35 text-brand-strong"
         >
           <MailCheckIcon className="w-6 h-6" />
         </div>
@@ -64,7 +64,7 @@ export function ContactForm({ contact, onToast }: ContactFormProps) {
         <button
           type="button"
           onClick={() => setSent(false)}
-          className="inline-flex items-center justify-center px-[18px] py-[9px] rounded-full text-[13px] font-semibold border-0 cursor-pointer transition-all duration-200 bg-teal-600 text-white hover:bg-teal-700 dark:bg-[#2dd4bf] dark:text-[#042f2e] dark:hover:bg-[#5eead4] active:scale-95"
+          className="inline-flex items-center justify-center px-[18px] py-[9px] rounded-full text-[13px] font-semibold border-0 cursor-pointer transition-all duration-200 bg-brand text-brand-ink hover:opacity-90 active:scale-95"
         >
           {contact.successReset}
         </button>
@@ -76,7 +76,7 @@ export function ContactForm({ contact, onToast }: ContactFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="grid gap-4 p-[clamp(22px,3vw,36px)] rounded-2xl border bg-white text-slate-900 border-slate-900/10 shadow-[0_20px_44px_-20px_rgba(15,23,42,0.24)] dark:bg-[#0b111e] dark:text-slate-100 dark:border-white/8 dark:shadow-[0_24px_48px_-20px_rgba(2,6,23,0.6)]"
+      className="grid gap-4 p-[clamp(22px,3vw,36px)] rounded-2xl border bg-card text-slate-900 border-slate-900/10 shadow-xl dark:bg-page dark:text-slate-100 dark:border-white/8"
     >
       <div className="grid gap-1.5">
         <label
@@ -94,7 +94,7 @@ export function ContactForm({ contact, onToast }: ContactFormProps) {
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
-          className="w-full px-[15px] py-[13px] rounded-xl text-[14.5px] border-2 border-transparent outline-none transition-colors bg-slate-100 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white dark:bg-[#131c2e] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#2dd4bf] dark:focus:bg-[#1b263d]"
+          className="w-full px-[15px] py-[13px] rounded-xl text-[14.5px] border-2 border-transparent outline-none transition-colors bg-page-alt text-slate-900 placeholder:text-slate-400 focus:border-brand focus:bg-card dark:bg-card dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-elevated"
         />
       </div>
 
@@ -114,7 +114,7 @@ export function ContactForm({ contact, onToast }: ContactFormProps) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
-          className="w-full px-[15px] py-[13px] rounded-xl text-[14.5px] border-2 border-transparent outline-none transition-colors bg-slate-100 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white dark:bg-[#131c2e] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#2dd4bf] dark:focus:bg-[#1b263d]"
+          className="w-full px-[15px] py-[13px] rounded-xl text-[14.5px] border-2 border-transparent outline-none transition-colors bg-page-alt text-slate-900 placeholder:text-slate-400 focus:border-brand focus:bg-card dark:bg-card dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-elevated"
         />
       </div>
 
@@ -133,7 +133,7 @@ export function ContactForm({ contact, onToast }: ContactFormProps) {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           required
-          className="w-full px-[15px] py-[13px] rounded-xl text-[14.5px] border-2 border-transparent outline-none resize-y transition-colors bg-slate-100 text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white dark:bg-[#131c2e] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#2dd4bf] dark:focus:bg-[#1b263d]"
+          className="w-full px-[15px] py-[13px] rounded-xl text-[14.5px] border-2 border-transparent outline-none resize-y transition-colors bg-page-alt text-slate-900 placeholder:text-slate-400 focus:border-brand focus:bg-card dark:bg-card dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-elevated"
         />
       </div>
 
@@ -141,7 +141,7 @@ export function ContactForm({ contact, onToast }: ContactFormProps) {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center px-[26px] py-3 rounded-full text-sm font-semibold border-0 cursor-pointer transition-all duration-200 bg-teal-600 text-white hover:bg-teal-700 shadow-[0_8px_24px_-10px_rgba(13,148,136,0.55)] dark:bg-[#2dd4bf] dark:text-[#042f2e] dark:hover:bg-[#5eead4] dark:shadow-[0_8px_24px_-10px_rgba(45,212,191,0.55)] active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="inline-flex items-center justify-center px-[26px] py-3 rounded-full text-sm font-semibold border-0 cursor-pointer transition-all duration-200 bg-brand text-brand-ink hover:opacity-90 shadow-md active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {submitting ? contact.sendingLabel : contact.submitLabel}
         </button>

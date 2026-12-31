@@ -129,7 +129,7 @@ export function ProjectsSection({
     >
       <div className="w-full max-w-[1200px] mx-auto px-[clamp(20px,4vw,72px)]">
         <Reveal>
-          <p className="inline-block px-3 py-1 mb-2.5 rounded-full text-[13px] font-medium tracking-[0.01em] bg-teal-600/10 text-teal-700 border border-teal-600/25 dark:bg-[#2dd4bf]/10 dark:text-[#5eead4] dark:border-teal-400/25">
+          <p className="inline-block px-3 py-1 mb-2.5 rounded-full text-[13px] font-medium tracking-[0.01em] bg-brand/10 text-brand-strong border border-brand/25">
             {projects.label}
           </p>
           <h2 className="font-display font-extrabold text-[clamp(32px,4.4vw,56px)] leading-[1.04] tracking-[-0.035em] mb-3.5 text-slate-900 dark:text-slate-100">
@@ -157,8 +157,8 @@ export function ProjectsSection({
                   onClick={() => setFilter(pill.id)}
                   className={`inline-flex items-center gap-[7px] px-3.5 py-[7px] rounded-full text-[13.5px] leading-[1.2] border cursor-pointer transition-all duration-200 ${
                     active
-                      ? "bg-teal-600 border-teal-600 text-white font-semibold dark:bg-[#2dd4bf] dark:border-[#2dd4bf] dark:text-[#042f2e]"
-                      : "bg-white border-slate-900/10 text-slate-600 font-medium hover:text-slate-950 hover:border-teal-600/40 dark:bg-[#131c2e] dark:border-slate-200/10 dark:text-slate-300/75 dark:hover:text-white dark:hover:border-teal-400/40"
+                      ? "bg-brand border-brand text-brand-ink font-semibold"
+                      : "bg-card border-slate-900/10 text-slate-600 font-medium hover:text-slate-950 hover:border-brand/40 dark:border-slate-200/10 dark:text-slate-300/75 dark:hover:text-white"
                   }`}
                 >
                   {pill.label}{" "}
@@ -172,11 +172,11 @@ export function ProjectsSection({
 
           <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] max-sm:grid-cols-[minmax(0,1fr)_auto] items-center gap-y-4 gap-x-6 mb-[22px]">
             <div
-              className="h-1 rounded-full overflow-hidden bg-slate-200 dark:bg-[#131c2e]"
+              className="h-1 rounded-full overflow-hidden bg-slate-200 dark:bg-card"
               aria-hidden="true"
             >
               <span
-                className="block h-full rounded-full bg-gradient-to-r from-teal-600 to-sky-600 dark:from-[#2dd4bf] dark:to-[#38bdf8] transition-all duration-200"
+                className="block h-full rounded-full bg-gradient-to-r from-brand to-brand-2 transition-all duration-200"
                 style={{
                   width: `${progressWidth}%`,
                   marginLeft: `${progressLeft}%`,
@@ -197,7 +197,7 @@ export function ProjectsSection({
                 aria-label="Previous projects"
                 disabled={!canPrev}
                 onClick={() => scrollByPage(-1)}
-                className="flex items-center justify-center w-10 h-10 rounded-full border cursor-pointer transition-all duration-200 bg-white border-slate-900/10 text-slate-900 hover:enabled:bg-teal-600 hover:enabled:border-teal-600 hover:enabled:text-white dark:bg-[#131c2e] dark:border-slate-200/10 dark:text-slate-100 dark:hover:enabled:bg-[#2dd4bf] dark:hover:enabled:border-[#2dd4bf] dark:hover:enabled:text-[#042f2e] active:enabled:scale-90 disabled:opacity-35 disabled:cursor-default"
+                className="flex items-center justify-center w-10 h-10 rounded-full border cursor-pointer transition-all duration-200 bg-card border-slate-900/10 text-slate-900 hover:enabled:bg-brand hover:enabled:border-brand hover:enabled:text-brand-ink dark:border-slate-200/10 dark:text-slate-100 active:enabled:scale-90 disabled:opacity-35 disabled:cursor-default"
               >
                 <ChevronLeftIcon className="w-[18px] h-[18px]" />
               </button>
@@ -206,7 +206,7 @@ export function ProjectsSection({
                 aria-label="Next projects"
                 disabled={!canNext}
                 onClick={() => scrollByPage(1)}
-                className="flex items-center justify-center w-10 h-10 rounded-full border cursor-pointer transition-all duration-200 bg-white border-slate-900/10 text-slate-900 hover:enabled:bg-teal-600 hover:enabled:border-teal-600 hover:enabled:text-white dark:bg-[#131c2e] dark:border-slate-200/10 dark:text-slate-100 dark:hover:enabled:bg-[#2dd4bf] dark:hover:enabled:border-[#2dd4bf] dark:hover:enabled:text-[#042f2e] active:enabled:scale-90 disabled:opacity-35 disabled:cursor-default"
+                className="flex items-center justify-center w-10 h-10 rounded-full border cursor-pointer transition-all duration-200 bg-card border-slate-900/10 text-slate-900 hover:enabled:bg-brand hover:enabled:border-brand hover:enabled:text-brand-ink dark:border-slate-200/10 dark:text-slate-100 active:enabled:scale-90 disabled:opacity-35 disabled:cursor-default"
               >
                 <ChevronRightIcon className="w-[18px] h-[18px]" />
               </button>
@@ -250,7 +250,7 @@ export function ProjectsSection({
                 e.preventDefault();
                 onSelectBlog?.();
               }}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-teal-700 dark:text-slate-400 dark:hover:text-[#5eead4] transition-colors no-underline"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-brand-strong dark:text-slate-400 transition-colors no-underline"
             >
               <span>{projects.moreLinkLabel}</span>
               <ChevronRightIcon className="w-4 h-4" />

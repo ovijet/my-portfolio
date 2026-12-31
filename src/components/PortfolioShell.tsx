@@ -4,10 +4,15 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { SITE_CONTENT, type Locale } from "@/config/site";
 import { PORTFOLIO_DATA } from "@/config/portfolio";
 import {
-  getServerThemeSnapshot,
-  getThemeSnapshot,
-  setTheme,
-  subscribeTheme,
+  applyThemeAttributes,
+  getPaletteSnapshot,
+  getServerPaletteSnapshot,
+  getServerThemeModeSnapshot,
+  getThemeModeSnapshot,
+  setBrandPalette,
+  setThemeMode,
+  subscribePalette,
+  subscribeThemeMode,
 } from "@/lib/theme";
 import { Header } from "@/components/header/Header";
 import { CommandPalette } from "@/components/header/CommandPalette";
@@ -40,19 +45,21 @@ export function PortfolioShell() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
-  const theme = useSyncExternalStore(
-    subscribeTheme,
-    getThemeSnapshot,
-    getServerThemeSnapshot
+  const themeMode = useSyncExternalStore(
+    subscribeThemeMode,
+    getThemeModeSnapshot,
+    getServerThemeModeSnapshot
+  );
+
+  const palette = useSyncExternalStore(
+    subscribePalette,
+    getPaletteSnapshot,
+    getServerPaletteSnapshot
   );
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
-
-  const handleToggleTheme = useCallback(() => {
-    setTheme(theme === "dark" ? "light" : "dark");
-  }, [theme]);
+    applyThemeAttributes(themeMode, palette);
+  }, [themeMode, palette]);
 
   const content = SITE_CONTENT[locale];
   const portfolio = PORTFOLIO_DATA[locale];
@@ -113,19 +120,19 @@ export function PortfolioShell() {
     <>
       <a
         href="#about"
-        className="fixed left-4 -top-16 focus:top-3 z-[300] px-[18px] py-2.5 rounded-full font-semibold no-underline bg-teal-600 text-white dark:bg-[#2dd4bf] dark:text-[#042f2e] transition-all duration-300"
+        className="fixed left-4 -top-16 focus:top-3 z-[300] px-[18px] py-2.5 rounded-full font-semibold no-underline bg-brand text-brand-ink transition-all duration-300"
       >
         Skip to content
       </a>
 
       <Header
         content={content}
-        locale={locale}
-        theme={theme}
+        themeMode={themeMode}
+        palette={palette}
         activeSection={activeSection}
         onSelectSection={handleSelectSection}
-        onChangeLocale={setLocale}
-        onToggleTheme={handleToggleTheme}
+        onChangeThemeMode={setThemeMode}
+        onChangePalette={setBrandPalette}
         onOpenCommandPalette={() => setPaletteOpen(true)}
       />
 
@@ -151,7 +158,6 @@ export function PortfolioShell() {
 
       <Footer
         name={content.name}
-        initials={content.initials}
         footer={portfolio.footer}
         onSelectSection={handleSelectSection}
       />
@@ -170,10 +176,12 @@ export function PortfolioShell() {
         onClose={() => setPaletteOpen(false)}
         content={content}
         locale={locale}
-        theme={theme}
+        themeMode={themeMode}
+        palette={palette}
         onSelectSection={handleSelectSection}
         onChangeLocale={setLocale}
-        onToggleTheme={handleToggleTheme}
+        onChangeThemeMode={setThemeMode}
+        onChangePalette={setBrandPalette}
       />
     </>
   );

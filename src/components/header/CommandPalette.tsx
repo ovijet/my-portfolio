@@ -7,8 +7,12 @@ import {
   type Locale,
   type SiteContent,
 } from "@/config/site";
+import {
+  BRAND_PALETTES,
+  type BrandPalette,
+  type ThemeMode,
+} from "@/lib/theme";
 import { CloseIcon, SearchIcon } from "@/components/icons/Icons";
-import type { Theme } from "./ThemeToggle";
 
 interface CommandItem {
   id: string;
@@ -24,10 +28,12 @@ interface CommandPaletteProps {
   onClose: () => void;
   content: SiteContent;
   locale: Locale;
-  theme: Theme;
+  themeMode: ThemeMode;
+  palette: BrandPalette;
   onSelectSection: (id: string) => void;
   onChangeLocale: (next: Locale) => void;
-  onToggleTheme: () => void;
+  onChangeThemeMode: (next: ThemeMode) => void;
+  onChangePalette: (next: BrandPalette) => void;
 }
 
 function fuzzyMatch(query: string, text: string): boolean {
@@ -46,10 +52,12 @@ export function CommandPalette({
   onClose,
   content,
   locale,
-  theme,
+  themeMode,
+  palette,
   onSelectSection,
   onChangeLocale,
-  onToggleTheme,
+  onChangeThemeMode,
+  onChangePalette,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -67,7 +75,7 @@ export function CommandPalette({
       },
     }));
 
-    const actionCommands: CommandItem[] = [
+    const quickCommands: CommandItem[] = [
       {
         id: "open-cv",
         group: locale === "en" ? "Quick Actions" : "দ্রুত অ্যাকশন",
@@ -81,28 +89,39 @@ export function CommandPalette({
       },
       {
         id: "toggle-theme",
-        group: locale === "en" ? "Preferences" : "সেটিংস",
+        group: locale === "en" ? "Appearance" : "থিম",
         title:
-          theme === "dark"
-            ? locale === "en"
-              ? "Switch to Light Mode"
-              : "লাইট মোড চালু করুন"
-            : locale === "en"
-              ? "Switch to Dark Mode"
-              : "ডার্ক মোড চালু করুন",
-        subtitle:
-          theme === "dark"
-            ? "Porcelain Light + Teal"
-            : "Midnight Obsidian + Teal",
+          themeMode === "dark"
+            ? "Switch to Light Mode"
+            : themeMode === "light"
+              ? "Switch to System Theme"
+              : "Switch to Dark Mode",
+        subtitle: `Current: ${themeMode}`,
         shortcut: "T",
         action: () => {
-          onToggleTheme();
+          const next: ThemeMode =
+            themeMode === "dark"
+              ? "light"
+              : themeMode === "light"
+                ? "system"
+                : "dark";
+          onChangeThemeMode(next);
           onClose();
         },
       },
+      ...BRAND_PALETTES.map((p) => ({
+        id: `palette-${p.id}`,
+        group: locale === "en" ? "Brand Palette" : "কালার প্যালেট",
+        title: `Palette: ${p.label}`,
+        subtitle: palette === p.id ? "Active palette" : "Switch accent & surfaces",
+        action: () => {
+          onChangePalette(p.id);
+          onClose();
+        },
+      })),
       {
         id: "switch-lang",
-        group: locale === "en" ? "Preferences" : "সেটিংস",
+        group: locale === "en" ? "Language" : "ভাষা",
         title:
           locale === "en"
             ? "Switch language to বাংলা"
@@ -126,16 +145,18 @@ export function CommandPalette({
       })),
     ];
 
-    return [...navCommands, ...actionCommands];
+    return [...navCommands, ...quickCommands];
   }, [
     content.ctaCv,
     content.nav,
     locale,
     onChangeLocale,
+    onChangePalette,
+    onChangeThemeMode,
     onClose,
     onSelectSection,
-    onToggleTheme,
-    theme,
+    palette,
+    themeMode,
   ]);
 
   const filtered = useMemo(
@@ -189,9 +210,9 @@ export function CommandPalette({
         if (e.target === e.currentTarget) onClose();
       }}
       onKeyDown={handleKeyDown}
-      className="fixed inset-0 z-[200] flex items-start justify-center px-4 pt-[min(12vh,96px)] pb-6 bg-slate-900/45 dark:bg-[#050912]/75 backdrop-blur-sm animate-[modal-fade_0.14s_ease_both]"
+      className="fixed inset-0 z-[200] flex items-start justify-center px-4 pt-[min(12vh,96px)] pb-6 bg-slate-950/50 dark:bg-black/70 backdrop-blur-sm animate-[modal-fade_0.14s_ease_both]"
     >
-      <div className="w-full max-w-[560px] rounded-2xl overflow-hidden border bg-white text-slate-900 border-slate-900/12 shadow-[0_24px_64px_rgba(15,23,42,0.22)] dark:bg-[#0f1729] dark:text-slate-100 dark:border-teal-300/20 dark:shadow-[0_24px_64px_rgba(2,6,23,0.65)] animate-[modal-pop_0.18s_ease-out_both]">
+      <div className="w-full max-w-[560px] rounded-2xl overflow-hidden border bg-card text-slate-900 border-slate-900/12 shadow-2xl dark:bg-page-alt dark:text-slate-100 dark:border-brand/25 animate-[modal-pop_0.18s_ease-out_both]">
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-900/10 dark:border-slate-200/10">
           <SearchIcon className="w-[18px] h-[18px] text-slate-500 dark:text-slate-400 shrink-0" />
           <input
@@ -209,7 +230,7 @@ export function CommandPalette({
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="w-[30px] h-[30px] rounded-lg inline-flex items-center justify-center text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-[#131c2e] dark:hover:text-white transition-colors cursor-pointer"
+            className="w-[30px] h-[30px] rounded-lg inline-flex items-center justify-center text-slate-500 hover:bg-elevated hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
@@ -239,14 +260,14 @@ export function CommandPalette({
                     onClick={item.action}
                     className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-[10px] text-left transition-colors cursor-pointer ${
                       isActive
-                        ? "bg-slate-100 text-slate-950 dark:bg-[#1b263d] dark:text-white"
+                        ? "bg-elevated text-slate-950 dark:text-white"
                         : "bg-transparent text-slate-700 dark:text-slate-300"
                     }`}
                   >
                     <div className="min-w-0 flex flex-col">
                       <span
                         className={`text-sm font-medium truncate ${
-                          isActive ? "text-teal-700 dark:text-[#5eead4]" : ""
+                          isActive ? "text-brand-strong" : ""
                         }`}
                       >
                         {item.title}
@@ -256,7 +277,7 @@ export function CommandPalette({
                       </span>
                     </div>
                     {item.shortcut && (
-                      <kbd className="px-1.5 py-0.5 text-[11px] font-semibold rounded-md border border-slate-900/12 bg-white text-slate-600 dark:border-slate-200/12 dark:bg-[#131c2e] dark:text-slate-300">
+                      <kbd className="px-1.5 py-0.5 text-[11px] font-semibold rounded-md border border-slate-900/12 bg-card text-slate-600 dark:border-slate-200/12 dark:text-slate-300">
                         {item.shortcut}
                       </kbd>
                     )}

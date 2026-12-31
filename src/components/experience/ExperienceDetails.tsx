@@ -8,19 +8,17 @@ interface ExperienceDetailsProps {
 export function ExperienceDetails({ experience }: ExperienceDetailsProps) {
   return (
     <div className="lg:border-l lg:border-slate-900/10 dark:lg:border-slate-200/10 lg:pl-10 flex flex-col">
-      {/* Journey pill */}
       <div className="mb-5">
-        <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.1em] border bg-teal-600/10 text-teal-700 border-teal-600/25 dark:bg-[#2dd4bf]/10 dark:text-[#5eead4] dark:border-teal-400/25">
-          <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-[#2dd4bf]" />
+        <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.1em] border bg-brand/10 text-brand-strong border-brand/25">
+          <span className="w-1.5 h-1.5 rounded-full bg-brand" />
           {experience.journeyBadge}
         </span>
       </div>
 
-      {/* Role + Company header */}
       <div className="flex items-start gap-4 pb-6 border-b border-slate-900/10 dark:border-slate-200/10">
         <div
           aria-hidden="true"
-          className="w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 bg-teal-600/12 text-teal-700 border-teal-600/25 dark:bg-[#2dd4bf]/12 dark:text-[#5eead4] dark:border-teal-400/25"
+          className="w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 bg-brand/12 text-brand-strong border-brand/25"
         >
           <svg
             viewBox="0 0 24 24"
@@ -41,7 +39,7 @@ export function ExperienceDetails({ experience }: ExperienceDetailsProps) {
           <h3 className="font-display text-2xl sm:text-[28px] font-extrabold leading-tight tracking-[-0.025em] m-0 text-slate-900 dark:text-slate-100">
             {experience.role}
           </h3>
-          <p className="mt-1 mb-1.5 text-base font-semibold text-teal-700 dark:text-[#5eead4]">
+          <p className="mt-1 mb-1.5 text-base font-semibold text-brand-strong">
             {experience.company}
           </p>
           <div className="inline-flex items-center gap-1.5 text-[13px] text-slate-500 dark:text-slate-400">
@@ -52,7 +50,7 @@ export function ExperienceDetails({ experience }: ExperienceDetailsProps) {
               strokeWidth={1.9}
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="w-3.5 h-3.5 text-teal-600 dark:text-[#2dd4bf]"
+              className="w-3.5 h-3.5 text-brand"
               aria-hidden="true"
             >
               <rect x="3" y="5" width="18" height="16" rx="2" />
@@ -63,7 +61,6 @@ export function ExperienceDetails({ experience }: ExperienceDetailsProps) {
         </div>
       </div>
 
-      {/* Roles & Responsibilities */}
       <div className="mt-6">
         <h4 className="font-display text-[15px] font-bold m-0 mb-3.5 text-slate-900 dark:text-slate-100">
           {experience.responsibilitiesHeading}
@@ -73,11 +70,11 @@ export function ExperienceDetails({ experience }: ExperienceDetailsProps) {
           {experience.responsibilities.map((item, idx) => (
             <li
               key={idx}
-              className="flex items-center gap-3 px-4 py-3 rounded-xl border text-[14px] leading-snug transition-colors bg-white border-slate-900/10 text-slate-700 hover:border-teal-600/35 dark:bg-[#131c2e]/75 dark:border-slate-200/8 dark:text-slate-200/85 dark:hover:border-teal-400/35"
+              className="flex items-center gap-3 px-4 py-3 rounded-xl border text-[14px] leading-snug transition-colors bg-card border-slate-900/10 text-slate-700 hover:border-brand/40 dark:border-slate-200/8 dark:text-slate-200/85"
             >
               <span
                 aria-hidden="true"
-                className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 bg-teal-600/15 text-teal-700 dark:bg-[#2dd4bf]/15 dark:text-[#5eead4]"
+                className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 bg-brand/15 text-brand-strong"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -97,7 +94,6 @@ export function ExperienceDetails({ experience }: ExperienceDetailsProps) {
         </ul>
       </div>
 
-      {/* Technologies Used */}
       <div className="mt-7">
         <h4 className="font-display text-[15px] font-bold m-0 mb-3 text-slate-900 dark:text-slate-100">
           {experience.technologiesHeading}
@@ -107,7 +103,7 @@ export function ExperienceDetails({ experience }: ExperienceDetailsProps) {
           {experience.technologies.map((tech) => (
             <span
               key={tech.id}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-[12.5px] font-medium transition-colors bg-white border-slate-900/10 text-slate-700 hover:border-teal-600/40 dark:bg-[#131c2e]/85 dark:border-slate-200/10 dark:text-slate-200 dark:hover:border-teal-400/40"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-[12.5px] font-medium transition-colors bg-card border-slate-900/10 text-slate-700 hover:border-brand/45 dark:border-slate-200/10 dark:text-slate-200"
             >
               <SkillIcon id={tech.id} className="w-4 h-4 shrink-0" />
               <span>{tech.name}</span>
@@ -118,4 +114,3 @@ export function ExperienceDetails({ experience }: ExperienceDetailsProps) {
     </div>
   );
 }
-

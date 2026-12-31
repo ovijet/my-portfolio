@@ -56,6 +56,13 @@ function createSnowflakeSprite(variant: 0 | 1, color: string): HTMLCanvasElement
   return sc;
 }
 
+function readBrandColors(): [string, string] {
+  const styles = getComputedStyle(document.documentElement);
+  const c1 = styles.getPropertyValue("--brand").trim() || "#0d9488";
+  const c2 = styles.getPropertyValue("--brand-2").trim() || "#0284c7";
+  return [c1, c2];
+}
+
 export function SnowfallBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -77,11 +84,13 @@ export function SnowfallBackground() {
       createSnowflakeSprite(0, "#ffffff"),
       createSnowflakeSprite(1, "#ffffff"),
     ];
-    const lightSprites: [HTMLCanvasElement, HTMLCanvasElement] = [
-      createSnowflakeSprite(0, "#0ea5e9"),
-      createSnowflakeSprite(1, "#0d9488"),
-    ];
 
+    const buildLightSprites = (): [HTMLCanvasElement, HTMLCanvasElement] => {
+      const [c1, c2] = readBrandColors();
+      return [createSnowflakeSprite(0, c1), createSnowflakeSprite(1, c2)];
+    };
+
+    let lightSprites = buildLightSprites();
     let isLight = document.documentElement.dataset.theme === "light";
     let width = 0;
     let height = 0;
@@ -123,7 +132,7 @@ export function SnowfallBackground() {
       ctx.clearRect(0, 0, width, height);
 
       const activeSprites = isLight ? lightSprites : darkSprites;
-      const alphaFactor = isLight ? 0.85 : 1;
+      const alphaFactor = isLight ? 0.82 : 1;
 
       for (let i = 0; i < flakes.length; i++) {
         const flake = flakes[i];
@@ -170,10 +179,11 @@ export function SnowfallBackground() {
 
     const themeObserver = new MutationObserver(() => {
       isLight = document.documentElement.dataset.theme === "light";
+      lightSprites = buildLightSprites();
     });
     themeObserver.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["data-theme"],
+      attributeFilter: ["data-theme", "data-palette"],
     });
 
     resize();
@@ -191,14 +201,22 @@ export function SnowfallBackground() {
 
   return (
     <>
-      {/* Ambient aurora / frost radial backdrops */}
+      {/* Ambient aurora / palette-tinted radial backdrops */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_70%_50%_at_15%_0%,rgba(13,148,136,0.08),transparent_65%),radial-gradient(ellipse_60%_45%_at_88%_12%,rgba(2,132,199,0.07),transparent_65%)] dark:bg-[radial-gradient(ellipse_70%_50%_at_15%_0%,rgba(45,212,191,0.07),transparent_65%),radial-gradient(ellipse_60%_45%_at_88%_12%,rgba(56,189,248,0.065),transparent_65%)]"
+        className="pointer-events-none fixed inset-0 z-0 opacity-100 transition-colors duration-300"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 50% at 15% 0%, color-mix(in srgb, var(--brand) 10%, transparent), transparent 65%), radial-gradient(ellipse 60% 45% at 88% 12%, color-mix(in srgb, var(--brand-2) 9%, transparent), transparent 65%)",
+        }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 h-[200px] z-0 bg-[radial-gradient(ellipse_80%_100%_at_50%_0%,rgba(14,165,233,0.08),transparent_72%)] dark:bg-[radial-gradient(ellipse_80%_100%_at_50%_0%,rgba(94,234,212,0.06),transparent_72%)]"
+        className="pointer-events-none fixed inset-x-0 top-0 h-[200px] z-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 100% at 50% 0%, color-mix(in srgb, var(--brand-strong) 8%, transparent), transparent 72%)",
+        }}
       />
       <canvas
         ref={canvasRef}

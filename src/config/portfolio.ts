@@ -96,6 +96,7 @@ export interface BlogPost {
   metricLabel: string;
   title: string;
   excerpt: string;
+  image: string;
   layout?: "big" | "wide" | "normal";
   tags: string[];
   body: string[];
@@ -411,6 +412,7 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
           title: "Structuring Scalable MERN Stack Backends with Express, Zod & Mongoose",
           excerpt:
             "Separating route validation, business services, and centralized error middleware so Express APIs stay clean and easy to scale.",
+          image: "/images/blog/mern-architecture.jpg",
           layout: "big",
           tags: ["Node.js", "Express.js", "MongoDB", "Zod"],
           body: [
@@ -429,6 +431,7 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
           title: "Production JWT Authentication & Role-Based Access in Node.js",
           excerpt:
             "Implementing HttpOnly refresh cookies, access token rotation, and Express role middleware without exposing tokens to XSS.",
+          image: "/images/blog/jwt-auth.jpg",
           layout: "wide",
           tags: ["JWT", "Express.js", "Security", "REST API"],
           body: [
@@ -446,6 +449,7 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
           title: "Optimizing MongoDB & Mongoose Queries for Real-World Scale",
           excerpt:
             "Using compound indexes, .lean() projections, and aggregation pipelines to slash API response times.",
+          image: "/images/blog/mongodb-indexing.jpg",
           layout: "normal",
           tags: ["MongoDB", "Mongoose", "PostgreSQL", "Performance"],
           body: [
@@ -463,6 +467,7 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
           title: "Connecting React & Next.js Frontends Cleanly to Express REST APIs",
           excerpt:
             "Building a centralized Axios instance with interceptors, automatic token refresh, and typed response handling.",
+          image: "/images/blog/api-integration.jpg",
           layout: "normal",
           tags: ["React", "Next.js", "Axios", "Redux"],
           body: [
@@ -741,6 +746,7 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
           title: "Express, Zod ও Mongoose দিয়ে স্কেলেবল MERN ব্যাকএন্ড ডিজাইন",
           excerpt:
             "রাউট ভ্যালিডেশন, বিজনেস লজিক এবং সেন্ট্রালাইজড এরর হ্যান্ডলিং আলাদা করে ক্লিন ও মেইনটেইনেবল REST API তৈরি।",
+          image: "/images/blog/mern-architecture.jpg",
           layout: "big",
           tags: ["Node.js", "Express.js", "MongoDB", "Zod"],
           body: [
@@ -758,6 +764,7 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
           title: "Node.js-এ নিরাপদ JWT অথেনটিকেশন ও রোল-বেসড অ্যাক্সেস",
           excerpt:
             "HttpOnly কুকি, টোকেন রোটেশন এবং Express মিডলওয়্যার দিয়ে প্রোডাকশন-লেভেল অথেনটিকেশন।",
+          image: "/images/blog/jwt-auth.jpg",
           layout: "wide",
           tags: ["JWT", "Express.js", "Security", "REST API"],
           body: [
@@ -775,6 +782,7 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
           title: "MongoDB ও Mongoose কুয়েরি অপটিমাইজেশনের সেরা কৌশল",
           excerpt:
             "কম্পাউন্ড ইন্ডেক্স, .lean() এবং অ্যাগ্রিগেশন পাইপলাইন ব্যবহার করে API রেসপন্স টাইম কমানো।",
+          image: "/images/blog/mongodb-indexing.jpg",
           layout: "normal",
           tags: ["MongoDB", "Mongoose", "PostgreSQL", "Performance"],
           body: [
@@ -791,6 +799,7 @@ export const PORTFOLIO_DATA: Record<Locale, PortfolioData> = {
           title: "React ও Next.js ফ্রন্টএন্ডের সাথে Express API ইন্টিগ্রেশন",
           excerpt:
             "Axios ইন্টারসেপ্টর দিয়ে অটো টোকেন রিফ্রেশ এবং ক্লিন এরর হ্যান্ডলিং আর্কিটেকচার।",
+          image: "/images/blog/api-integration.jpg",
           layout: "normal",
           tags: ["React", "Next.js", "Axios", "Redux"],
           body: [

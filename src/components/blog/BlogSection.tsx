@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import type { BlogPost, PortfolioData } from "@/config/portfolio";
 import { ArrowRightIcon } from "@/components/icons/Icons";
@@ -32,7 +33,7 @@ export function BlogSection({ blog }: BlogSectionProps) {
         </Reveal>
 
         <Reveal>
-          <div className="grid grid-cols-[1.2fr_1fr_1fr] auto-rows-[256px] max-[900px]:grid-cols-1 max-[900px]:auto-rows-auto gap-3.5 mt-7">
+          <div className="grid grid-cols-[1.2fr_1fr_1fr] auto-rows-[268px] max-[900px]:grid-cols-1 max-[900px]:auto-rows-auto gap-3.5 mt-7">
             {blog.posts.map((post) => {
               const isBig = post.layout === "big";
               const isWide = post.layout === "wide";
@@ -42,7 +43,7 @@ export function BlogSection({ blog }: BlogSectionProps) {
                   key={post.id}
                   type="button"
                   onClick={() => setSelectedPost(post)}
-                  className={`group relative overflow-hidden rounded-[18px] border flex flex-col justify-between text-left cursor-pointer transition-all duration-300 bg-card border-slate-900/10 shadow-md hover:border-brand/45 hover:-translate-y-0.5 hover:shadow-xl dark:border-slate-200/10 ${
+                  className={`group relative overflow-hidden rounded-[18px] border flex flex-col justify-between text-left cursor-pointer transition-all duration-300 bg-[#080d19] border-slate-900/12 shadow-md hover:border-brand/55 hover:-translate-y-0.5 hover:shadow-xl dark:border-slate-200/12 max-[900px]:min-h-[260px] ${
                     isBig
                       ? "row-span-2 max-[900px]:row-auto p-6"
                       : isWide
@@ -50,29 +51,70 @@ export function BlogSection({ blog }: BlogSectionProps) {
                         : "px-[22px] py-5"
                   }`}
                 >
+                  {/* Custom cover artwork */}
+                  <Image
+                    src={post.image}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes={
+                      isBig
+                        ? "(max-width: 900px) 100vw, 440px"
+                        : isWide
+                          ? "(max-width: 900px) 100vw, 720px"
+                          : "(max-width: 900px) 100vw, 360px"
+                    }
+                    draggable={false}
+                    className={`object-cover select-none transition-transform duration-500 ease-out group-hover:scale-105 ${
+                      isBig
+                        ? "object-right-top"
+                        : isWide
+                          ? "object-right"
+                          : "object-center"
+                    }`}
+                  />
+
+                  {/* Layered dark scrim for crisp readability across light & dark modes */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
+                    className={`pointer-events-none absolute inset-0 ${
+                      isBig
+                        ? "bg-gradient-to-t from-[#070c17]/95 via-[#070c17]/60 to-[#070c17]/35"
+                        : isWide
+                          ? "bg-gradient-to-r from-[#070c17]/95 via-[#070c17]/75 to-[#070c17]/20"
+                          : "bg-gradient-to-t from-[#070c17]/95 via-[#070c17]/75 to-[#070c17]/40"
+                    }`}
+                  />
+
+                  {/* Subtle brand glow accent */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-300 group-hover:opacity-100"
                     style={{
                       background:
-                        "radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--brand) 12%, transparent), transparent 55%), radial-gradient(circle at 15% 85%, color-mix(in srgb, var(--brand-2) 8%, transparent), transparent 55%)",
+                        "radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 55%)",
                     }}
                   />
 
                   <div className="relative z-10">
-                    <p className="m-0 text-[11px] font-semibold tracking-[0.05em] uppercase text-brand-strong">
-                      {post.category} · {post.date}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold tracking-[0.04em] uppercase bg-brand text-brand-ink shadow-sm">
+                        {post.category}
+                      </span>
+                      <span className="text-[11px] font-medium text-slate-300/85">
+                        {post.date}
+                      </span>
+                    </div>
 
                     <div className="flex flex-col gap-1 my-3">
                       <strong
-                        className={`font-display font-extrabold leading-none tracking-[-0.02em] text-brand ${
-                          isBig ? "text-[44px]" : "text-[28px]"
+                        className={`font-display font-extrabold leading-none tracking-[-0.02em] text-white drop-shadow-sm ${
+                          isBig ? "text-[42px]" : "text-[26px]"
                         }`}
                       >
                         {post.metric}
                       </strong>
-                      <span className="text-[13px] leading-[1.45] text-slate-600 dark:text-slate-300/75">
+                      <span className="text-[13px] leading-[1.45] text-slate-300/90 max-w-[34ch]">
                         {post.metricLabel}
                       </span>
                     </div>
@@ -80,20 +122,24 @@ export function BlogSection({ blog }: BlogSectionProps) {
 
                   <div className="relative z-10">
                     <h3
-                      className={`font-display font-bold leading-[1.3] m-0 mb-2.5 text-slate-900 dark:text-slate-100 ${
-                        isBig ? "text-[22px] tracking-[-0.015em]" : "text-base"
+                      className={`font-display font-bold leading-[1.3] m-0 mb-2.5 text-white ${
+                        isBig
+                          ? "text-[22px] tracking-[-0.015em]"
+                          : isWide
+                            ? "text-[17px] max-w-[44ch]"
+                            : "text-base"
                       }`}
                     >
                       {post.title}
                     </h3>
 
                     {isBig && (
-                      <p className="m-0 mb-3 text-[13.5px] leading-[1.55] text-slate-500 dark:text-slate-400 line-clamp-3">
+                      <p className="m-0 mb-3 text-[13.5px] leading-[1.55] text-slate-300/85 line-clamp-3">
                         {post.excerpt}
                       </p>
                     )}
 
-                    <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-brand-strong transition-transform duration-200 group-hover:translate-x-1">
+                    <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-teal-300 transition-transform duration-200 group-hover:translate-x-1">
                       <span>{blog.readMore}</span>
                       <ArrowRightIcon className="w-3.5 h-3.5" />
                     </span>

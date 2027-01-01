@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect } from "react";
 import type { BlogPost } from "@/config/portfolio";
 import { CloseIcon } from "@/components/icons/Icons";
@@ -30,34 +31,49 @@ export function BlogModal({ post, closeLabel, onClose }: BlogModalProps) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-[200] flex items-start justify-center px-4 pt-[min(10vh,84px)] pb-6 bg-slate-950/50 dark:bg-black/70 backdrop-blur-sm animate-[modal-fade_0.14s_ease_both]"
+      className="fixed inset-0 z-[200] flex items-start justify-center px-4 pt-[min(8vh,64px)] pb-6 bg-slate-950/55 dark:bg-black/75 backdrop-blur-sm animate-[modal-fade_0.14s_ease_both]"
     >
-      <div className="w-full max-w-[640px] max-h-[82vh] flex flex-col rounded-2xl overflow-hidden border bg-card text-slate-900 border-slate-900/12 shadow-2xl dark:bg-page-alt dark:text-slate-100 dark:border-brand/25 animate-[modal-pop_0.18s_ease-out_both]">
-        <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-slate-900/10 dark:border-slate-200/10">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.05em] text-brand-strong">
-              <span>{post.category}</span>
-              <span aria-hidden="true">·</span>
-              <span className="text-slate-500 dark:text-slate-400 normal-case font-medium">
-                {post.date} · {post.readTime}
-              </span>
-            </div>
-            <h3
-              id="blog-modal-title"
-              className="mt-2 font-display text-xl sm:text-2xl font-bold leading-snug text-slate-900 dark:text-slate-100"
-            >
-              {post.title}
-            </h3>
-          </div>
+      <div className="w-full max-w-[660px] max-h-[84vh] flex flex-col rounded-2xl overflow-hidden border bg-card text-slate-900 border-slate-900/12 shadow-2xl dark:bg-page-alt dark:text-slate-100 dark:border-brand/25 animate-[modal-pop_0.18s_ease-out_both]">
+        {/* Cover banner */}
+        <div className="relative h-44 sm:h-52 w-full shrink-0 overflow-hidden bg-[#080d19]">
+          <Image
+            src={post.image}
+            alt={post.title}
+            fill
+            sizes="(max-width: 680px) 100vw, 660px"
+            draggable={false}
+            className="object-cover object-center select-none"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070c17]/95 via-[#070c17]/40 to-[#070c17]/25"
+          />
 
           <button
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="w-9 h-9 rounded-lg inline-flex items-center justify-center shrink-0 text-slate-500 hover:bg-elevated hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
+            className="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full inline-flex items-center justify-center bg-slate-950/65 text-slate-200 border border-white/15 backdrop-blur-md hover:bg-slate-950/85 hover:text-white transition-colors cursor-pointer"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
+
+          <div className="absolute inset-x-0 bottom-0 z-10 px-6 pb-4 pt-8">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold uppercase tracking-[0.05em] bg-brand text-brand-ink">
+                {post.category}
+              </span>
+              <span className="text-slate-200/90 font-medium">
+                {post.date} · {post.readTime}
+              </span>
+            </div>
+            <h3
+              id="blog-modal-title"
+              className="mt-2 font-display text-lg sm:text-2xl font-bold leading-snug text-white"
+            >
+              {post.title}
+            </h3>
+          </div>
         </div>
 
         <div className="px-6 py-5 overflow-y-auto space-y-4">

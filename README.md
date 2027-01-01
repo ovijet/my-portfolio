@@ -2,6 +2,9 @@
 
 # Ovijit Halder — Full Stack & MERN Stack Portfolio
 
+Open https://ovijethalder.vercel.app/ in your browser.
+
+
 **A modern, fast, modular developer portfolio built with Next.js 16, React 19, TypeScript, and Tailwind CSS v4.**
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.5-0b111e?style=for-the-badge&logo=next.js&logoColor=2dd4bf)](https://nextjs.org/)
@@ -144,7 +147,6 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Available Scripts
 
